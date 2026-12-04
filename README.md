@@ -376,21 +376,106 @@ flowchart TB
 
 ---
 
-# 🛠️ 07 — TECHNOLOGY STACK
 
-| Technology | Usage |
-|---|---|
-| React | Frontend application |
-| Vite | Development and build tooling |
-| JavaScript ES Modules | Application logic |
-| Supabase JS | Database integration |
-| PostgreSQL | Relational database |
-| Amadeus API | Flight-search integration |
-| Node.js | Runtime and testing |
-| Vercel | Deployment configuration |
-| HTML5 & CSS3 | Web interface |
+## 🛠️ 07 — TECHNOLOGY STACK
+
+<div align="center">
+
+### Built with Modern Technologies
+
+*Powering the TravelMatch AI experience with a modern technology ecosystem.*
+
+<br/>
+
+<img src="https://skillicons.dev/icons?i=react,vite,js,supabase,postgres,nodejs,vercel,html,css,git,github&theme=dark&perline=11" alt="TravelMatch AI Technology Stack"/>
+
+</div>
+
+<br/>
+
+### 💻 Technology & Purpose
+
+<table>
+<thead>
+<tr>
+<th align="center">Technology</th>
+<th align="center">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚛️ **React 19**</td>
+<td>Component-based frontend application and UI development.</td>
+</tr>
+<tr>
+<td>⚡ **Vite 5**</td>
+<td>Fast development server and production build tooling.</td>
+</tr>
+<tr>
+<td>🟨 **JavaScript ES Modules**</td>
+<td>Application logic, travel workflows and optimization calculations.</td>
+</tr>
+<tr>
+<td>🟢 **Supabase**</td>
+<td>Database client integration and backend services.</td>
+</tr>
+<tr>
+<td>🐘 **PostgreSQL**</td>
+<td>Relational database and structured data management.</td>
+</tr>
+<tr>
+<td>🟩 **Node.js**</td>
+<td>JavaScript runtime and optimization engine testing.</td>
+</tr>
+<tr>
+<td>▲ **Vercel**</td>
+<td>Deployment configuration and hosting workflow.</td>
+</tr>
+<tr>
+<td>🌐 **HTML5**</td>
+<td>Web page structure and semantic content.</td>
+</tr>
+<tr>
+<td>🎨 **CSS3**</td>
+<td>Responsive layouts and interface styling.</td>
+</tr>
+<tr>
+<td>🔀 **Git & GitHub**</td>
+<td>Version control, source code management and repository hosting.</td>
+</tr>
+</tbody>
+</table>
+
+<br/>
+
+### ✈️ External API Integration
+
+<div align="center">
+
+<a href="https://developers.amadeus.com/">
+<img src="https://img.shields.io/badge/AMADEUS-Flight_Search_API-003B71?style=for-the-badge" alt="Amadeus Flight API"/>
+</a>
+
+**Amadeus API**
+
+<sub>Flight search integration through a server-side API endpoint.</sub>
+
+</div>
+
+<br/>
+
+### 🧩 Additional Technologies & Concepts
+
+- Multi-strategy optimization algorithms.
+- Travel DNA preference weighting.
+- Supabase database integration.
+- PostgreSQL Row Level Security.
+- REST API integration.
+- Browser LocalStorage.
+- Responsive web design.
 
 ---
+
 
 # 📂 08 — PROJECT STRUCTURE
 
