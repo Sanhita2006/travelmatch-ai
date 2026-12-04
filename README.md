@@ -1,201 +1,398 @@
- 
-<div align="center">
+ <div align="center">
 
-# ✈️ TravelMatch AI
+# ✈️ TRAVELMATCH AI
 
-### Your Journey. Your Budget. Your Perfect Match.
+### YOUR JOURNEY. YOUR BUDGET. YOUR PERFECT MATCH.
 
-**An Intelligent Travel Planning & Multi-Supplier Optimization Platform**
+**The Intelligent Travel Planning & Multi-Supplier Optimization Platform**
 
-Plan smarter, compare better, and discover the most optimized travel experience — all in one place.
+Discover smarter routes. Compare travel possibilities. Optimize every decision.
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+A unified travel intelligence platform that transforms complex trip planning into a personalized, preference-aware experience.
+
+<br/>
+
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-Database-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Amadeus](https://img.shields.io/badge/Amadeus-Flight_API-003B71?style=for-the-badge)](https://developers.amadeus.com/)
 
-[**Explore Repository**](https://github.com/Sanhita2006/travelmatch-ai) · [**Report Bug**](https://github.com/Sanhita2006/travelmatch-ai/issues)
+<br/>
+
+[Explore Project](https://github.com/Sanhita2006/travelmatch-ai) · [Report a Bug](https://github.com/Sanhita2006/travelmatch-ai/issues) · [Request a Feature](https://github.com/Sanhita2006/travelmatch-ai/issues)
 
 </div>
 
 ---
 
-## 🌍 Overview
+# 🌎 01 — THE VISION
 
-**TravelMatch AI** is an intelligent, full-stack travel planning and optimization platform designed to simplify the way people plan their journeys.
+**What if planning an entire trip could be as simple as describing your dream journey?**
 
-Traditional travel platforms often require users to compare multiple websites, suppliers, prices, and travel options manually. This process is time-consuming and makes it difficult to find the best combination of affordability, convenience, and personal preferences.
+Travel planning is fragmented.
 
-TravelMatch AI addresses this challenge through a centralized travel optimization system.
+One platform for flights. Another for hotels. Multiple websites for transport, activities, prices, and comparisons.
 
-Instead of simply displaying travel options, it evaluates different combinations of travel components and helps users discover a more suitable travel plan based on their budget, preferences, and priorities.
+Travelers often spend hours trying to find the right combination of affordability, convenience, comfort, and personal preferences.
 
-From flight comparisons to accommodation planning, group travel optimization, and price monitoring workflows, TravelMatch AI aims to make travel planning smarter and more personalized.
+### Introducing TravelMatch AI
 
-> **Our Vision:** Transform complicated travel decisions into a smarter, simpler, and more personalized planning experience.
+TravelMatch AI is a full-stack travel planning and optimization application designed to bring these decisions together.
 
----
+It combines a multi-strategy optimization engine, personalized preference weighting, travel comparison workflows, and trip management features to help users discover travel options that better match their needs.
 
-## 🎯 The Problem We're Solving
+<blockquote>
+  <b>Our Mission</b>
 
-Planning a trip involves multiple challenges:
-
-- ✈️ Comparing flights from different options.
-- 🏨 Finding suitable accommodation within a budget.
-- 🚆 Coordinating transportation and activities.
-- 💰 Balancing cost, comfort, and convenience.
-- 👥 Managing group travel preferences.
-- 📉 Keeping track of changing travel prices.
-- ⏳ Spending too much time switching between platforms.
-
-### 💡 Our Solution
-
-TravelMatch AI brings these workflows together into one unified platform.
-
-It uses a multi-strategy optimization engine to evaluate travel options, assign preference-based weights, and generate explainable recommendations.
+  Turn complicated travel decisions into intelligent, understandable, and personalized travel recommendations.
+</blockquote>
 
 ---
 
-## ✨ Key Features
+# 💡 02 — THE PROBLEM & OUR SOLUTION
 
-### 1. 🧠 Intelligent Trip Optimization
-
-A multi-strategy optimization engine evaluates travel options according to user preferences and budget.
-
-- Six optimization strategies.
-- Travel DNA-based preference weighting.
-- Cost and convenience evaluation.
-- Personalized recommendation scoring.
-- Explanation of optimization results.
-
-### 2. ✈️ Flight Search & Comparison
-
-Explore available flight options and compare them to make better travel decisions.
-
-- Amadeus flight API integration.
-- Server-side flight search endpoint.
-- Flight comparison and scoring.
-- Support for Amadeus test environment.
-
-*Live flight search requires valid Amadeus API credentials.*
-
-### 3. 🏨 Multi-Supplier Travel Planning
-
-Plan different parts of a journey from one place.
-
-- Flight planning.
-- Accommodation selection.
-- Transportation planning.
-- Activity planning.
-- Combined travel experience evaluation.
-
-*Accommodation, transport, and activity options currently use demonstration data.*
-
-### 4. 🎯 Travel DNA
-
-Travel DNA represents a user's travel preferences and helps personalize optimization results.
-
-It allows the optimization engine to consider different priorities rather than treating every traveler equally.
-
-### 5. 🔄 Smart Alternatives
-
-Explore alternative travel choices when the initial option does not match your expectations.
-
-The system helps evaluate alternative combinations based on optimization criteria.
-
-### 6. 👥 Group Travel Optimizer
-
-Group travel introduces different budgets and preferences.
-
-The Group Optimizer provides a workflow for evaluating travel choices for multiple travelers and balancing their requirements.
-
-### 7. 💰 Price Watch
-
-Keep track of selected travel prices through the Price Watch workflow.
-
-- Create price alerts.
-- Save tracked options.
-- Review price information.
-- Check prices on demand.
-
-*Background monitoring and automatic notifications are not currently enabled.*
-
-### 8. 🗺️ Destination Explorer
-
-Explore destinations and organize your travel planning experience through the destination workflow.
-
-### 9. 📋 My Trips & Booking Management
-
-Keep your travel planning information organized.
-
-- Saved trips.
-- Booking records.
-- Search history.
-- Travel preferences.
-- Account management.
-
-### 10. 👤 Demo Profiles & Local Mode
-
-Explore the application without configuring external API credentials.
-
-- Local demo mode.
-- Switchable demo profiles.
-- Browser-based data persistence.
-- Sample travel information.
+<table>
+<tr>
+<th>Traditional Travel Planning</th>
+<th>TravelMatch AI Approach</th>
+</tr>
+<tr>
+<td>Manual comparison across platforms</td>
+<td>Unified travel comparison workflow</td>
+</tr>
+<tr>
+<td>Different budget requirements</td>
+<td>Budget-aware option evaluation</td>
+</tr>
+<tr>
+<td>One-size-fits-all recommendations</td>
+<td>Travel DNA preference weighting</td>
+</tr>
+<tr>
+<td>Complex group coordination</td>
+<td>Group optimization workflow</td>
+</tr>
+<tr>
+<td>Repeated manual price checking</td>
+<td>Price Watch workflow</td>
+</tr>
+<tr>
+<td>Difficulty evaluating alternatives</td>
+<td>Smart Alternatives calculations</td>
+</tr>
+</table>
 
 ---
 
-## ⚙️ How It Works
+# ⚡ 03 — HOW TRAVELMATCH AI WORKS
 
-TravelMatch AI follows a structured optimization workflow.
+### From a simple travel idea to an optimized travel decision.
+
+The entire process follows a structured workflow. Each stage contributes information to the next stage until the user receives the final travel results.
 
 ```mermaid
 flowchart TD
-    A["👤 User Input"] --> B["💰 Budget & Preferences"]
-    B --> C["🧬 Travel DNA"]
-    C --> D["🔍 Travel Options"]
-    D --> E["🧠 Optimization Engine"]
-    E --> F["📊 Multi-Strategy Evaluation"]
-    F --> G["🎯 Optimized Recommendations"]
-    G --> H["📋 Trip Results"]
-    H --> I["💾 Save & Manage Trips"]
+    A(["👤 START<br/>Traveler enters trip details"])
+    
+    B["📍 DESTINATION<br/>Where do you want to go?"]
+    
+    C["💰 BUDGET<br/>Set your spending limit"]
+    
+    D["🧬 TRAVEL DNA<br/>Understand personal preferences"]
+    
+    E["🔎 TRAVEL DISCOVERY<br/>Explore flights, stays and activities"]
+    
+    F["⚙️ OPTIMIZATION ENGINE<br/>Evaluate available travel options"]
+    
+    G["📊 SIX STRATEGIES<br/>Compare cost, comfort and preferences"]
+    
+    H["🎯 SMART MATCHING<br/>Generate scored recommendations"]
+    
+    I["🔄 ALTERNATIVES<br/>Explore other suitable combinations"]
+    
+    J["📋 FINAL RESULTS<br/>Review your optimized trip"]
+    
+    K(["💾 SAVE YOUR TRIP<br/>Manage your travel plans"])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+
+    style A fill:#172554,color:#fff,stroke:#60A5FA
+    style D fill:#312E81,color:#fff,stroke:#A78BFA
+    style F fill:#064E3B,color:#fff,stroke:#34D399
+    style G fill:#164E63,color:#fff,stroke:#22D3EE
+    style H fill:#713F12,color:#fff,stroke:#FBBF24
+    style K fill:#14532D,color:#fff,stroke:#4ADE80
 ```
 
-### Optimization Workflow
+### Understanding the journey
 
-| Stage | Description |
+| Stage | What happens |
 |---|---|
-| User Input | Collect travel requirements |
-| Preference Analysis | Understand budget and priorities |
-| Travel DNA | Apply personalized preference weights |
-| Option Evaluation | Evaluate available travel choices |
-| Optimization | Apply six optimization strategies |
-| Recommendation | Generate scored alternatives |
-| Results | Present travel planning outcomes |
+| 01 — Input | User enters destination and trip requirements |
+| 02 — Budget | Defines the available travel budget |
+| 03 — Travel DNA | Applies personal travel preferences |
+| 04 — Discovery | Explores available or demo travel options |
+| 05 — Evaluation | Optimization engine evaluates choices |
+| 06 — Matching | Six strategies help score alternatives |
+| 07 — Results | Displays recommendations and comparisons |
+| 08 — Management | User saves and manages trip information |
 
 ---
 
-## 🧠 Optimization Engine
+# 🧠 04 — THE INTELLIGENCE BEHIND THE PLATFORM
 
-One of the core components of TravelMatch AI is its dedicated optimization engine.
+### One travel problem. Multiple optimization strategies.
 
-Rather than relying on a single selection criterion, the engine uses multiple strategies and preference weights to evaluate travel choices.
+The core of TravelMatch AI is its optimization engine, located inside `src/engine/`.
 
-**Core capabilities:**
+Instead of relying on a single selection criterion, the engine uses six optimization strategies and preference-based weights to evaluate travel choices.
 
-- Six optimization strategies.
-- Travel DNA preference weights.
-- Smart alternative generation.
-- Group optimization calculations.
-- Price Watch calculations.
-- Explainable recommendation results.
+### Core Optimization Capabilities
 
-The objective is to help users understand not only which option is recommended, but also why that option may better match their requirements.
+<details>
+<summary><b>01. Multi-Strategy Optimization</b></summary>
+
+Evaluates travel choices using six optimization strategies rather than relying on only one fixed selection criterion.
+
+</details>
+
+<details>
+<summary><b>02. Travel DNA Weighting</b></summary>
+
+Uses preference weights to represent what matters to an individual traveler and incorporates them into recommendation calculations.
+
+</details>
+
+<details>
+<summary><b>03. Explainable Recommendations</b></summary>
+
+Provides explanations alongside optimization results so users can better understand the evaluation.
+
+</details>
+
+<details>
+<summary><b>04. Smart Alternatives</b></summary>
+
+Evaluates alternative travel choices using the optimization logic.
+
+</details>
+
+<details>
+<summary><b>05. Group Optimization</b></summary>
+
+Provides calculations for group travel scenarios where different travelers may have different preferences and budgets.
+
+</details>
+
+<details>
+<summary><b>06. Price Watch Calculations</b></summary>
+
+Supports price-watch workflows and on-demand price checking.
+
+</details>
 
 ---
 
-## 🏗️ Project Architecture
+# ✨ 05 — EXPLORE THE PLATFORM
+
+### Everything your travel planning workflow needs.
+
+<table>
+<tr>
+<td width="50%">
+
+### ✈️ Flight Intelligence
+
+Compare flight options through the Amadeus flight-search integration.
+
+- Flight search endpoint
+- Flight comparison
+- Optimization scoring
+- Test API environment
+
+</td>
+<td width="50%">
+
+### 🏨 Stay & Travel Planning
+
+Explore accommodation and other travel planning options.
+
+- Stay selection workflow
+- Transportation options
+- Activities
+- Combined planning
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🧬 Travel DNA
+
+Build a preference-aware travel experience.
+
+- Personal preferences
+- Preference weights
+- Personalized scoring
+- Explainable results
+
+</td>
+<td width="50%">
+
+### 👥 Group Optimizer
+
+Make group travel decisions easier.
+
+- Group planning workflow
+- Different preferences
+- Budget considerations
+- Optimization calculations
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 💸 Price Watch
+
+Manage and review selected travel prices.
+
+- Save price-watch items
+- Track price information
+- Check prices on demand
+
+</td>
+<td width="50%">
+
+### 🔄 Smart Alternatives
+
+Explore alternative travel choices.
+
+- Alternative evaluation
+- Recommendation scoring
+- Preference-based comparison
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🗺️ Destination Explorer
+
+Explore destinations and organize travel planning.
+
+</td>
+<td width="50%">
+
+### 📋 My Trips & Account
+
+Manage trip information, bookings, search history, and demo profiles.
+
+</td>
+</tr>
+</table>
+
+---
+
+# 🏗️ 06 — SYSTEM ARCHITECTURE
+
+### How the components connect
+
+The application combines a React frontend, optimization logic, optional external integrations, and a database access layer.
+
+```mermaid
+flowchart TB
+
+    U(["👤 USER"])
+
+    subgraph FRONTEND["PRESENTATION LAYER"]
+        A["React Application"]
+        B["Trip Planner"]
+        C["Travel DNA"]
+        D["Results & Dashboard"]
+    end
+
+    subgraph CORE["CORE LOGIC LAYER"]
+        E["Optimization Engine"]
+        F["Six Strategies"]
+        G["Group & Price Watch Logic"]
+    end
+
+    subgraph SERVICES["INTEGRATION LAYER"]
+        H["Flight API Endpoint"]
+        I["Database Access Layer"]
+        J["Search & Cache"]
+    end
+
+    subgraph EXTERNAL["EXTERNAL SERVICES"]
+        K[("Supabase / PostgreSQL")]
+        L["Amadeus Flight API"]
+        M["Browser LocalStorage"]
+    end
+
+    U --> A
+    A --> B
+    A --> C
+    A --> D
+
+    B --> E
+    C --> E
+    E --> F
+    E --> G
+
+    E --> H
+    E --> I
+    I --> J
+
+    H --> L
+    I --> K
+    A --> M
+
+    style U fill:#172554,color:#fff,stroke:#60A5FA
+    style E fill:#064E3B,color:#fff,stroke:#34D399
+    style K fill:#164E63,color:#fff,stroke:#22D3EE
+    style L fill:#164E63,color:#fff,stroke:#22D3EE
+    style M fill:#713F12,color:#fff,stroke:#FBBF24
+```
+
+### Architecture Components
+
+| Layer | Responsibility |
+|---|---|
+| Presentation | User interface and trip-planning screens |
+| Core Logic | Optimization and scoring calculations |
+| Integration | API requests, database access, and search utilities |
+| Data | Supabase and local browser storage |
+
+---
+
+# 🛠️ 07 — TECHNOLOGY STACK
+
+| Technology | Usage |
+|---|---|
+| React | Frontend application |
+| Vite | Development and build tooling |
+| JavaScript ES Modules | Application logic |
+| Supabase JS | Database integration |
+| PostgreSQL | Relational database |
+| Amadeus API | Flight-search integration |
+| Node.js | Runtime and testing |
+| Vercel | Deployment configuration |
+| HTML5 & CSS3 | Web interface |
+
+---
+
+# 📂 08 — PROJECT STRUCTURE
 
 ```text
 travelmatch-ai/
@@ -210,13 +407,11 @@ travelmatch-ai/
 │
 ├── src/
 │   ├── engine/
-│   │   └── Optimization Logic
+│   │   └── Optimization Strategies
 │   │
-│   ├── lib/
-│   │   ├── db.js
-│   │   └── search.js
-│   │
-│   └── Application Components
+│   └── lib/
+│       ├── db.js
+│       └── search.js
 │
 ├── supabase/
 │   ├── schema.sql
@@ -232,216 +427,169 @@ travelmatch-ai/
 ├── package-lock.json
 ├── vercel.json
 ├── vite.config.js
+│
 └── README.md
 ```
 
-*The architecture above highlights the main project directories and configuration files.*
-
 ---
 
-## 🛠️ Technology Stack
+# 🚀 09 — GETTING STARTED
 
-| Technology | Purpose |
-|---|---|
-| React 19 | Frontend application |
-| Vite 5 | Development and build tooling |
-| JavaScript ES6+ | Application logic |
-| Supabase | Database and authentication integration |
-| PostgreSQL | Relational database |
-| Amadeus API | Flight search integration |
-| Node.js | JavaScript runtime |
-| Vercel | Deployment configuration |
-| HTML5 & CSS3 | User interface |
+### Run TravelMatch AI on your local machine.
 
----
+**Prerequisites**
 
-## 🔐 Database & Security
-
-TravelMatch AI includes a Supabase-based database architecture.
-
-Key components:
-
-- PostgreSQL database schema.
-- Row Level Security (RLS).
-- User-specific data access.
-- Database access layer.
-- Search and caching utilities.
-
-The repository includes:
-
-- `supabase/schema.sql`
-- `supabase/rls_test.sql`
-
-The included RLS test script contains eight security checks. Run it against your own Supabase project to validate the deployed database policies.
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run TravelMatch AI locally.
-
-### Prerequisites
-
-Make sure you have installed:
-
-- [Node.js 20+](https://nodejs.org/)
+- Node.js 20+
 - npm
 - Git
 
-### 1. Clone the Repository
+### Step 1 — Clone the repository
 
 ```bash
 git clone https://github.com/Sanhita2006/travelmatch-ai.git
 ```
 
-### 2. Navigate to the Project
+### Step 2 — Open the project
 
 ```bash
 cd travelmatch-ai
 ```
 
-### 3. Install Dependencies
+### Step 3 — Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Start the Development Server
+### Step 4 — Start development server
 
 ```bash
 npm run dev
 ```
 
-### 5. Open in Browser
+### Step 5 — Open in browser
 
 Open the local URL displayed in your terminal.
 
-The application can run in local demo mode without configuring external API credentials.
+<blockquote>
+  <b>Quick Demo Mode</b>
 
----
+  No external API credentials are required to explore the local demo experience. Trip information is saved in the browser's localStorage.
+</blockquote>
 
-## 🔑 Environment Configuration
-
-For full integration, create a `.env` file in the project root.
-
-Start by copying the example configuration:
-
-```bash
-cp .env.example .env
-```
-
-Configure the following variables:
-
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-
-AMADEUS_CLIENT_ID=your_amadeus_client_id
-AMADEUS_CLIENT_SECRET=your_amadeus_client_secret
-
-AMADEUS_ENV=test
-```
-
-### Supabase Setup
-
-1. Create a project on [Supabase](https://supabase.com/).
-2. Open the SQL Editor.
-3. Execute `supabase/schema.sql`.
-4. Execute `supabase/rls_test.sql`.
-5. Add your Supabase credentials to `.env`.
-
-### Amadeus Setup
-
-1. Create an account at [Amadeus for Developers](https://developers.amadeus.com/).
-2. Create an application.
-3. Obtain your API credentials.
-4. Add your credentials to `.env`.
-5. Keep `AMADEUS_ENV=test` for the test environment.
-
-**Security Note:** Never commit your `.env` file or expose your Amadeus client secret in frontend code.
-
----
-
-## 🧪 Testing
-
-Run the optimization engine tests:
+### Step 6 — Run tests
 
 ```bash
 npm test
 ```
 
-Create a production build:
+### Step 7 — Production build
 
 ```bash
 npm run build
 ```
 
-Preview the production build:
+---
 
-```bash
-npm run preview
+# 🔐 10 — DATABASE & API CONFIGURATION
+
+TravelMatch AI includes optional Supabase and Amadeus integration scaffolding.
+
+### Supabase Configuration
+
+1. Create a project at [Supabase](https://supabase.com/).
+2. Open SQL Editor.
+3. Execute `supabase/schema.sql`.
+4. Execute `supabase/rls_test.sql`.
+5. Add your project URL and anon key to `.env`.
+
+### Amadeus Flight API
+
+1. Register at [Amadeus for Developers](https://developers.amadeus.com/).
+2. Create an application.
+3. Obtain your test credentials.
+4. Configure the credentials in your environment.
+5. Test the server-side endpoint with valid credentials.
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+AMADEUS_CLIENT_ID=your_client_id
+AMADEUS_CLIENT_SECRET=your_client_secret
+AMADEUS_ENV=test
 ```
 
+**Security:** Never commit `.env` or expose private API secrets in frontend code. Keep Amadeus credentials server-side.
+
 ---
 
-## 📊 Current Implementation Status
+# 📊 11 — IMPLEMENTATION STATUS
 
-We believe in transparent development. Here is the current implementation status of TravelMatch AI.
+Transparency matters. Here is the current state of the project.
 
-| Component | Status |
+| Component | Implementation |
 |---|---|
-| React + Vite application | ✅ Implemented |
-| Six-strategy optimization engine | ✅ Implemented |
-| Travel DNA weighting | ✅ Implemented |
-| Smart Alternatives | ✅ Implemented |
-| Group Optimizer calculations | ✅ Implemented |
-| Price Watch calculations | ✅ Implemented |
-| Supabase schema | ✅ Prepared |
-| RLS test suite | ✅ Included |
-| Amadeus flight API endpoint | ✅ Implemented |
-| Local demo mode | ✅ Implemented |
-| Frontend planning screens | ✅ Implemented |
-| Live Supabase integration | ⚙️ Requires configuration and verification |
-| Live Amadeus flight search | ⚙️ Requires API credentials and verification |
-| Live hotel and transport suppliers | 🔜 Future enhancement |
-| Automated background price alerts | 🔜 Future enhancement |
+| React application | Complete |
+| Optimization engine | Implemented |
+| Six optimization strategies | Implemented |
+| Travel DNA weighting | Implemented |
+| Recommendation explanations | Implemented |
+| Smart Alternatives | Implemented |
+| Group Optimizer calculations | Implemented |
+| Price Watch calculations | Implemented |
+| Main application screens | Built |
+| Local demo mode | Working |
+| Supabase schema | Included |
+| RLS test script | Included |
+| Amadeus server endpoint | Implemented |
+| Live Amadeus API | Requires credentials and verification |
+| Live hotel suppliers | Not integrated |
+| Live transport suppliers | Not integrated |
+| Automatic background price alerts | Not implemented |
 
-**Important:** The project is a functional prototype. Live third-party integrations require external credentials and environment configuration. Hotel, transportation, and activity listings currently use demo data.
+### Testing Information
 
----
+- 15 optimization engine unit tests reported in project notes.
+- 45 browser demo checks reported in project notes.
+- 8 database security checks included in the RLS test script.
 
-## 🔮 Future Roadmap
-
-We aim to evolve TravelMatch AI into a more comprehensive travel intelligence platform.
-
-Planned enhancements include:
-
-- 🤖 Advanced AI-powered travel recommendations.
-- 🌐 More real-time travel supplier integrations.
-- 🏨 Live hotel and accommodation search.
-- 🚆 Real-time transportation availability.
-- 📈 Automated price tracking and notifications.
-- 👥 More advanced collaborative group planning.
-- 🧠 Improved preference learning and personalization.
-- 📱 Mobile-friendly travel planning experience.
-- ☁️ Improved cloud-based trip synchronization.
+**Important:** The project was not verified with a production build or real external API credentials in its original development environment. Run the commands above and verify external integrations before deployment.
 
 ---
 
-## 💡 Why TravelMatch AI?
+# 🔒 12 — DATA & SECURITY
 
-| Traditional Travel Planning | TravelMatch AI |
+- Demo data is stored in browser localStorage.
+- Demo data is not synchronized between different devices.
+- Supabase provides the optional account-based persistence layer.
+- Database security policies should be verified in your own Supabase project.
+- API secrets must remain server-side.
+- Never upload private credentials to GitHub.
+
+---
+
+# 🛣️ 13 — FUTURE ROADMAP
+
+We want to evolve TravelMatch AI into a more comprehensive travel intelligence platform.
+
+| Upcoming Enhancement | Goal |
 |---|---|
-| Manual comparison | Centralized comparison workflow |
-| Separate planning tools | Unified travel planning |
-| Fixed selection criteria | Preference-based optimization |
-| Difficult group coordination | Group optimization workflow |
-| Manual price checking | Price Watch workflow |
-| Limited explanation | Explainable recommendations |
+| Live Hotel Integration | Real accommodation availability |
+| Transport APIs | More accurate transport options |
+| Advanced Personalization | Better preference-based recommendations |
+| Automated Price Alerts | Scheduled price monitoring |
+| Collaborative Planning | Real-time group coordination |
+| AI Recommendation Layer | More advanced conversational travel assistance |
+| Mobile Experience | Improved mobile-first planning |
 
 ---
 
-## 🤝 Contributing
+# 🤝 14 — CONTRIBUTING
 
 Contributions, suggestions, and feature requests are welcome!
 
@@ -449,35 +597,36 @@ Contributions, suggestions, and feature requests are welcome!
 2. Create a new branch.
 
 ```bash
-git checkout -b feature/your-feature-name
+git checkout -b feature/your-feature
 ```
 
 3. Make your changes.
-4. Commit your changes.
+4. Test your implementation.
+5. Commit your changes.
 
 ```bash
-git commit -m "Add: your feature description"
+git commit -m "Add: your feature"
 ```
 
-5. Push your branch.
+6. Push your branch.
 
 ```bash
-git push origin feature/your-feature-name
+git push origin feature/your-feature
 ```
 
-6. Open a Pull Request.
+7. Open a Pull Request.
 
 ---
 
-## 👩‍💻 Author
+# 👩‍💻 15 — AUTHOR
 
 <div align="center">
 
 ### Sanhita Bhattacharjee
 
-**Developer & Creator of TravelMatch AI**
+**Creator & Developer of TravelMatch AI**
 
-Building technology that makes complex decisions simpler.
+Building intelligent solutions to simplify complex real-world decisions.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Sanhita2006-181717?style=for-the-badge&logo=github)](https://github.com/Sanhita2006)
 
@@ -485,26 +634,16 @@ Building technology that makes complex decisions simpler.
 
 ---
 
-## ⭐ Support the Project
-
-If you find TravelMatch AI interesting or useful:
-
-- ⭐ Star this repository.
-- 🍴 Fork the project.
-- 💬 Share your feedback.
-- 🤝 Contribute ideas and improvements.
-
-Your support motivates further development!
-
----
-
 <div align="center">
 
-### ✈️ Travel Smarter. Explore Further. Optimize Everything.
+# ✈️ TRAVELMATCH AI
 
-**TravelMatch AI — Your Journey, Intelligently Planned.**
+### Don't just plan a trip. Optimize the journey.
 
-Made with ❤️ and ☕
+**Your Journey. Your Budget. Your Perfect Match.**
+
+If you like this project, don't forget to ⭐ the repository!
+
+Made with ❤️ by Sanghita Bhattacharjee.
 
 </div>
-
