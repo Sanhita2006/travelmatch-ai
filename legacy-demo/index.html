@@ -1,0 +1,528 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TravelMatch AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: editorial single column, hairline rules, floating glass nav, generous 120px section rhythm.
+   Palette: midnight navy, cyan + blue light, white type, periwinkle only as a rare third tone. Serif display, Inter body. */
+:root{--bg:#040913;--bg2:#0A1226;--card:rgba(255,255,255,.028);--card2:rgba(255,255,255,.07);--line:rgba(150,185,255,.15);--line2:rgba(150,185,255,.3);--fg:#EAF1FF;--mut:#93A3C6;--blue:#4F8BFF;--cyan:#5CE1FF;--purple:#8F9BFF;--green:#4ADE9E;--amber:#F6C453;--rose:#FF7E8F;--grad:linear-gradient(100deg,#4F8BFF,#5CE1FF);--hd:'Instrument Serif',Georgia,serif;--tx:'Inter',system-ui,sans-serif;--r:5px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--tx);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1000px 560px at 78% -8%,rgba(79,139,255,.26),transparent 62%),radial-gradient(700px 480px at 4% 62%,rgba(92,225,255,.08),transparent 65%),radial-gradient(900px 500px at 50% 112%,rgba(79,139,255,.14),transparent 65%)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1,h2,.disp{font-family:var(--hd);font-weight:400;letter-spacing:-.015em;line-height:1.02}
+h3{font:600 17px/1.3 var(--tx);letter-spacing:-.005em}
+h2{font-size:clamp(36px,5.2vw,68px)}
+h2 em,h1 em,.disp em{font-style:italic;color:var(--cyan)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.shell{max-width:1180px;margin:0 auto}
+.page{animation:pg .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes prog{from{width:0}to{width:100%}}@keyframes pulse{0%{r:4;opacity:.8}100%{r:20;opacity:0}}
+.rise{animation:rise .6s both}
+.rv{opacity:.2;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* nav */
+nav.top{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 18px;margin:12px auto 0;max-width:1180px;border:1px solid var(--line);border-radius:var(--r);background:rgba(6,12,28,.66);backdrop-filter:blur(18px)}
+.logo{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left}
+.logo svg{flex:none}.logo b{display:block;font:400 21px/1 var(--hd);letter-spacing:.01em}.logo small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.links{display:flex;gap:2px}
+.links button{background:none;border:0;padding:9px 14px;color:var(--mut);font-weight:500;font-size:14px;position:relative}
+.links button:hover,.links button.on{color:var(--fg)}
+.links button.on::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:var(--cyan)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);padding:8px 11px}
+.menu{display:none}
+.btn{border:1px solid transparent;border-radius:3px;padding:13px 24px;font-weight:600;font-size:14.5px;background:#EAF2FF;color:#050B1C;transition:transform .2s,box-shadow .25s,background .2s;letter-spacing:.005em}
+.btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 0 36px rgba(92,225,255,.38)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line2);box-shadow:none}.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(92,225,255,.05)}
+.btn.sm{padding:9px 16px;font-size:13px}.btn[disabled]{opacity:.4;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px)}
+.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.eyebrow{font:500 11.5px var(--tx);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.grid{display:grid;gap:16px}.grid>*{min-width:0}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:3px;font-size:11.5px;font-weight:500;background:rgba(79,139,255,.14);color:#BFD3FF;border:1px solid rgba(79,139,255,.3)}
+.pill.g{background:rgba(74,222,158,.1);color:var(--green);border-color:rgba(74,222,158,.3)}.pill.a{background:rgba(246,196,83,.1);color:var(--amber);border-color:rgba(246,196,83,.3)}
+.pill.r{background:rgba(255,126,143,.1);color:var(--rose);border-color:rgba(255,126,143,.3)}.pill.p{background:rgba(143,155,255,.12);color:#C9D0FF;border-color:rgba(143,155,255,.3)}
+/* landing */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;padding:70px 0 40px;min-height:640px}
+.hero h1{font-size:clamp(46px,7.2vw,100px);margin:22px 0 24px}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:500px;margin:0 0 32px;line-height:1.65}
+.viz{position:relative;aspect-ratio:1/1;width:100%;max-width:600px;margin:0 auto}.viz svg{display:block;width:100%;height:100%}
+.chipf{position:absolute;padding:9px 13px;background:rgba(6,12,28,.82);border:1px solid var(--line2);border-radius:3px;backdrop-filter:blur(10px);animation:fl 7s ease-in-out infinite;font-size:12px;white-space:nowrap}
+.chipf b{display:block;font:600 15px var(--tx);font-variant-numeric:tabular-nums}
+.sec{padding:120px 0 0}.sec .lead{color:var(--mut);font-size:17px;max-width:560px;margin:20px 0 0}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.hs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:0;border:1px solid var(--line2);border-radius:var(--r);background:rgba(8,15,34,.7);backdrop-filter:blur(14px);align-items:stretch}
+.hs label{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-right:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hs input{background:none;border:0;padding:2px 0;color:var(--fg);font:500 16px var(--tx);letter-spacing:0;text-transform:none;width:100%;min-width:0}.hs input:focus{outline:none;color:var(--cyan)}
+.hs .btn{border-radius:0 3px 3px 0;padding:0 28px;min-height:64px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border-top:1px solid var(--line)}
+.stats div{padding:26px 22px 0 0}.stats b{display:block;font:400 clamp(38px,5vw,60px)/1 var(--hd);font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mut)}
+.itab{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:36px 0 0;overflow-x:auto}
+.itab button,.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 0;color:var(--mut);font-weight:500;white-space:nowrap;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.itab button:hover,.tabs button:hover{color:var(--fg)}.itab button.on,.tabs button.on{color:var(--fg);border-bottom-color:var(--cyan)}
+.irow{display:grid;grid-template-columns:1.5fr 1.5fr .6fr 1.4fr 1fr .6fr;gap:16px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s;font-size:14px}
+.irow:hover,.irow.on{background:rgba(92,225,255,.055)}.irow.head{cursor:default;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding-top:12px;padding-bottom:12px}.irow.head:hover{background:none}
+.irow .pr{display:flex;gap:12px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}.irow .bar{flex:1}
+.detail{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;padding:26px 14px;border:1px solid var(--line);border-radius:var(--r);animation:rise .5s both}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:70px;margin-top:56px;align-items:start}
+.st{padding:22px 0 24px;border-top:1px solid var(--line);cursor:pointer;opacity:.45;transition:opacity .35s;position:relative;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.st:hover{opacity:.8}.st.on{opacity:1}.st h3{font:400 30px/1.1 var(--hd);display:flex;gap:16px;align-items:baseline}.st h3 i{font:500 12px var(--tx);color:var(--cyan);letter-spacing:.14em;font-style:normal}
+.st p{margin:8px 0 0 44px;color:var(--mut);font-size:14.5px;max-width:380px}.st .pg{position:absolute;left:0;top:-1px;height:1px;background:var(--cyan);width:0}.st.on .pg{animation:prog 5s linear both}
+.spanel{border:1px solid var(--line);border-radius:var(--r);padding:30px;min-height:380px;background:linear-gradient(160deg,rgba(79,139,255,.1),rgba(92,225,255,.02));animation:rise .5s both;position:sticky;top:110px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border:1px solid var(--line);border-radius:var(--r)}
+.node{padding:24px 22px;position:relative;border-right:1px solid var(--line);min-width:0}.node:last-child{border-right:0}
+.node::after{content:"→";position:absolute;right:-11px;top:26px;width:22px;height:22px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line2);border-radius:50%;font-size:12px;color:var(--cyan);z-index:2}.node:last-child::after{display:none}
+.alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.alt i{font-style:normal;font-size:11px;padding:2px 7px;border:1px solid var(--line);border-radius:3px;color:var(--mut)}.alt i.on{border-color:var(--cyan);color:var(--cyan);background:rgba(92,225,255,.08)}
+.cta{text-align:center;padding:150px 0 100px;position:relative}.cta h2{font-size:clamp(40px,6.4vw,88px);max-width:900px;margin:0 auto 34px}
+footer{padding:36px 0 34px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* planner */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
+label.f{display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--mut);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.in{background:rgba(4,9,19,.6);border:1px solid var(--line);border-radius:3px;padding:13px 14px;color:var(--fg);width:100%;font-size:15px;letter-spacing:0;text-transform:none}
+.in:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(92,225,255,.14)}
+input[type=range]{accent-color:var(--cyan);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:3px;padding:7px 13px;font-size:13px;font-weight:500;color:var(--mut);transition:all .2s}
+.chip:hover{border-color:var(--line2);color:var(--fg)}.chip.on{background:rgba(92,225,255,.1);color:var(--cyan);border-color:rgba(92,225,255,.55)}
+.span2{grid-column:1/-1}
+.load{min-height:62vh;display:grid;place-items:center;text-align:center}
+.orb{width:84px;height:84px;border-radius:50%;margin:0 auto 26px;border:1px solid var(--line);border-top-color:var(--cyan);animation:spin 1.1s linear infinite;box-shadow:0 0 50px rgba(92,225,255,.25)}
+.step{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mut);padding:3px;font-size:14px}.step.done{color:var(--green)}
+/* dashboard */
+.tabs{display:flex;gap:30px;overflow-x:auto;border-bottom:1px solid var(--line);margin:30px 0 28px}
+.opt{display:flex;flex-direction:column;gap:12px;transition:border-color .25s,background .25s}
+.opt.sel{border-color:var(--cyan);background:rgba(92,225,255,.045)}.opt:hover{border-color:var(--line2)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}.meta div{background:var(--bg2);padding:9px 11px}.meta b{display:block;font-size:14px}
+ul.pc{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}.pro::before{content:"+ ";color:var(--green);font-weight:700}.con::before{content:"– ";color:var(--rose);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:16px}
+.pk{display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .25s,transform .3s}.pk:hover{transform:translateY(-3px);border-color:var(--line2)}
+.pk.sel{border-color:var(--cyan)}.pk .price{font:400 46px/1 var(--hd);font-variant-numeric:tabular-nums}
+.pk.best{background:linear-gradient(170deg,rgba(79,139,255,.2),rgba(92,225,255,.05));border-color:rgba(92,225,255,.6);box-shadow:0 0 70px rgba(79,139,255,.22);padding-top:30px}
+.ribbon{position:absolute;top:-1px;left:22px;background:var(--cyan);color:#04101F;font:600 10.5px var(--tx);letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:0 0 3px 3px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;border-radius:2px;background:var(--grad);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.sticky{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;margin-top:30px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;border-radius:var(--r);border:1px solid var(--line2);background:rgba(6,12,28,.88);backdrop-filter:blur(16px)}
+.ai{background:linear-gradient(160deg,rgba(79,139,255,.1),rgba(4,9,19,0));padding:34px}
+.rp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);animation:rise .6s both}.rp .lbl{font:500 11px var(--tx);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);padding-top:3px}.rp p{margin:0}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,5,14,.82);display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}
+.modal .card{max-width:460px;text-align:center;background:var(--bg2);border-color:var(--line2);padding:36px}
+.check{width:68px;height:68px;border-radius:50%;border:1px solid rgba(74,222,158,.5);display:grid;place-items:center;margin:0 auto 16px;font-size:30px;color:var(--green);animation:rise .5s both}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:980px){.hs{grid-template-columns:repeat(3,minmax(0,1fr))}.hs label{border-bottom:1px solid var(--line)}.hs .btn{grid-column:1/-1;border-radius:0 0 3px 3px;min-height:54px}.irow{grid-template-columns:1.4fr 1fr 1fr}.irow>:nth-child(n+4){display:none}.irow.head>:nth-child(n+4){display:none}.detail{grid-template-columns:1fr}}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr;padding-top:36px;min-height:0}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.burger{display:block}.menu{display:grid;gap:2px;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:10px;border:1px solid var(--line2);border-radius:var(--r);background:rgba(6,12,28,.96);backdrop-filter:blur(18px)}.menu button{background:none;border:0;text-align:left;padding:12px;color:var(--fg)}.story{grid-template-columns:1fr;gap:30px}.spanel{position:static}.chain{grid-template-columns:1fr}.node{border-right:0;border-bottom:1px solid var(--line)}.node::after{right:auto;left:24px;top:auto;bottom:-11px;transform:rotate(90deg)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rp{grid-template-columns:1fr;gap:6px}.sec{padding-top:90px}.nbtn{display:none}}
+@media(max-width:560px){.g2,.g3,.g4,.form{grid-template-columns:1fr}.logo small{display:none}.hs{grid-template-columns:repeat(2,minmax(0,1fr))}.pk .price{font-size:40px}.irow{grid-template-columns:1.4fr 1fr}.irow>:nth-child(n+3){display:none}.irow.head>:nth-child(n+3){display:none}.chipf{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useMemo,useRef}=React;
+const CITIES=['Delhi','Mumbai','Bengaluru','Kolkata','Dubai','Singapore','Bangkok','Bali','Paris','London','Tokyo','Istanbul','Lisbon','New York'];
+const PREFS=[['direct','Direct flights'],['cancel','Free cancellation'],['central','Central stay'],['adventure','Adventure'],['culture','Culture'],['family','Family-friendly'],['eco','Eco-friendly'],['comfort','Comfort']];
+const TAGNAME=Object.fromEntries(PREFS);
+const CATS=[['flights','Flights','✈️'],['hotels','Hotels','🏨'],['transport','Local transport','🚆'],['activities','Activities','🎟️']];
+const fmt=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const hash=s=>[...String(s).toLowerCase()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const hm=h=>{const m=Math.round(h*60);return m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m} min`};
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const nice=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+// Fictional demo suppliers. k = price multiplier, r = rating
+const SUP={
+ flights:[
+  {id:'f1',name:'SkyBridge Air',k:1,r:4.5,d:1,seats:12,tags:['direct','cancel'],pro:['Nonstop route','Free changes up to 24h'],con:['Mid-range fare']},
+  {id:'f2',name:'AeroLink Budget',k:.78,r:3.7,d:1.3,seats:30,tags:[],pro:['Lowest fare','Online check-in'],con:['One stop','Paid baggage']},
+  {id:'f3',name:'NimbusJet Premier',k:1.55,r:4.8,d:.95,seats:4,tags:['direct','cancel','comfort'],pro:['Lie-flat seats','Lounge access'],con:['Highest fare','Few seats left']},
+  {id:'f4',name:'Meridian Connect',k:.93,r:4.1,d:1.15,seats:9,tags:['cancel'],pro:['Flexible rebooking','Good on-time record'],con:['Short layover risk']}],
+ hotels:[
+  {id:'h1',name:'StayNest Plus',k:.7,r:3.9,d:0,seats:18,tags:[],pro:['Great price','Free Wi-Fi'],con:['Outside the centre','Basic rooms']},
+  {id:'h2',name:'Harbor & Co Hotel',k:1,r:4.4,d:0,seats:7,tags:['central','cancel'],pro:['Walk to the old town','Free cancellation'],con:['Smaller rooms']},
+  {id:'h3',name:'Lumen Suites',k:1.35,r:4.7,d:0,seats:5,tags:['central','family','eco'],pro:['Family suites','Breakfast included'],con:['Higher nightly rate']},
+  {id:'h4',name:'Atrium Collection',k:1.9,r:4.9,d:0,seats:3,tags:['central','comfort','cancel'],pro:['Spa and pool','Concierge'],con:['Premium pricing']}],
+ transport:[
+  {id:'t1',name:'CityGo Transit Pass',k:.6,r:4,d:1.1,seats:99,tags:['eco'],pro:['Unlimited local rides','Low emissions'],con:['Slower at peak hours']},
+  {id:'t2',name:'RideSwift',k:1,r:4.3,d:.8,seats:60,tags:[],pro:['Door to door','Live tracking'],con:['Surge pricing']},
+  {id:'t3',name:'MetroLink Cards',k:.8,r:4.2,d:.95,seats:80,tags:['eco','central'],pro:['Fast on main lines','Airport link'],con:['Fixed routes']},
+  {id:'t4',name:'Velour Private Transfers',k:2.1,r:4.8,d:.7,seats:6,tags:['comfort','family'],pro:['Meet and greet','Child seats'],con:['Pre-book only']}],
+ activities:[
+  {id:'a1',name:'LocalLoop City Pass',k:.8,r:4.1,d:3,seats:40,tags:['culture','family'],pro:['Many attractions in one pass','Skip-the-line'],con:['Fixed time slots']},
+  {id:'a2',name:'Wanderly Experiences',k:1,r:4.4,d:4,seats:22,tags:['culture','adventure'],pro:['Small groups','Local guides'],con:['Meals not included']},
+  {id:'a3',name:'Horizon Adventures',k:1.4,r:4.7,d:6,seats:8,tags:['adventure'],pro:['Full-day expedition','Transfers included'],con:['Weather dependent']},
+  {id:'a4',name:'ArtisanTrails Food & Craft',k:1.15,r:4.5,d:3.5,seats:15,tags:['culture','family','eco'],pro:['Tastings included','Supports local makers'],con:['Limited English tours']}]
+};
+
+const POL={f1:['Free cancel within 24h','g'],f2:['Non-refundable','r'],f3:['Fully refundable','g'],f4:['Free cancel within 24h','g'],h1:['Non-refundable','r'],h2:['Free cancel until 48h before','g'],h3:['Free cancel until 72h before','g'],h4:['Fully refundable','g'],t1:['Refundable if unused','a'],t2:['Cancel anytime before ride','g'],t3:['Non-refundable','r'],t4:['Free cancel 24h before','g'],a1:['Non-refundable','r'],a2:['Free cancel 24h before','g'],a3:['50% refund up to 48h','a'],a4:['Free cancel 48h before','g']};
+Object.values(SUP).flat().forEach(s=>{[s.policy,s.pc]=POL[s.id];s.free=s.pc==='g';s.tags=s.tags.filter(t=>t!=='cancel');if(s.free)s.tags=[...s.tags,'cancel']});
+function buildTrip(p){
+  const seed=hash(p.from+'>'+p.to), days=Math.max(2,Math.round((new Date(p.ret)-new Date(p.dep))/864e5)+1), nights=days-1, n=Math.max(1,+p.travelers||1);
+  const base={flights:140+seed%300,hotels:65+seed%80,transport:12+seed%12,activities:45+seed%60};
+  const cats={};
+  CATS.forEach(([c],ci)=>{
+    const sold=hash(p.to+c)%5; // one supplier per category may be sold out for these dates
+    cats[c]=SUP[c].map((s,i)=>{
+      let price,dur;
+      if(c==='flights'){price=base.flights*s.k*n;dur=(2+seed%8)*s.d}
+      else if(c==='hotels'){price=base.hotels*s.k*nights*Math.ceil(n/2);dur=nights}
+      else if(c==='transport'){price=base.transport*s.k*days*n;dur=(.4+(seed%5)/10)*s.d}
+      else{price=base.activities*s.k*n;dur=s.d}
+      const seats=sold===i?0:s.seats;
+      return{...s,cat:c,price:Math.round(price),dur,seats,avail:seats>0,low:seats>0&&seats<=6};
+    });
+  });
+  const want=p.prefs;
+  CATS.forEach(([c])=>{
+    const ps=cats[c].map(o=>o.price),lo=Math.min(...ps),hi=Math.max(...ps);
+    cats[c].forEach(o=>{
+      const pn=hi===lo?0:(o.price-lo)/(hi-lo), m=o.tags.filter(t=>want.includes(t)).length;
+      o.match=m;o.value=Math.max(0,Math.min(1,.45*(1-pn)+.4*((o.r-3.5)/1.5)+.15*(o.d?Math.min(1,1/o.d):.7)*.7+.14*m));
+    });
+  });
+  CATS.forEach(([c])=>{cats[c].filter(o=>o.avail).sort((a,b)=>b.value-a.value).forEach((o,i)=>{o.rank=i+1});cats[c].forEach(o=>{o.score=Math.round(50+50*Math.min(1,o.value/.85))})});
+  const av=c=>cats[c].filter(o=>o.avail);
+  const by=(arr,f,k=1)=>[...arr].sort((a,b)=>k*(f(b)-f(a)));
+  const mk=(id,title,tag,desc,color,pick)=>({id,title,tag,desc,color,sel:pick});
+  const packages=[
+   mk('cheap','Cheapest Option','Lowest total','Lowest price in every category while keeping ratings above 3.5.','a',{flights:by(av('flights'),o=>o.price,-1)[0].id,hotels:by(av('hotels'),o=>o.price,-1)[0].id,transport:by(av('transport'),o=>o.price,-1)[0].id,activities:by(av('activities'),o=>o.price,-1).slice(0,1).map(o=>o.id)}),
+   mk('value','Best Value','AI pick','Highest value score per supplier: price, rating, duration and your preferences.','p',{flights:by(av('flights'),o=>o.value)[0].id,hotels:by(av('hotels'),o=>o.value)[0].id,transport:by(av('transport'),o=>o.value)[0].id,activities:by(av('activities'),o=>o.value).slice(0,2).map(o=>o.id)}),
+   mk('prem','Premium Experience','Top rated','Top-rated suppliers for comfort, convenience and standout experiences.','g',{flights:by(av('flights'),o=>o.r)[0].id,hotels:by(av('hotels'),o=>o.r)[0].id,transport:by(av('transport'),o=>o.r)[0].id,activities:by(av('activities'),o=>o.r).slice(0,2).map(o=>o.id)})
+  ];
+  return{params:p,days,nights,n,cats,packages,seed};
+}
+const find=(trip,c,id)=>trip.cats[c].find(o=>o.id===id);
+function summarize(trip,sel){
+  const f=find(trip,'flights',sel.flights),h=find(trip,'hotels',sel.hotels),t=find(trip,'transport',sel.transport),a=sel.activities.map(id=>find(trip,'activities',id));
+  const items=[f,h,t,...a].filter(Boolean),total=items.reduce((s,o)=>s+o.price,0);
+  const avg=c=>{const l=trip.cats[c].filter(o=>o.avail);return l.reduce((s,o)=>s+o.price,0)/l.length};
+  const bl={flights:Math.round(avg('flights')*1.12),hotels:Math.round(avg('hotels')*1.12),transport:Math.round(avg('transport')*1.12),activities:Math.round(a.length*avg('activities')*1.12)};
+  const single=bl.flights+bl.hotels+bl.transport+bl.activities;
+  const want=trip.params.prefs,matched=items.reduce((s,o)=>s+o.match,0),poss=want.length?Math.max(1,want.length*1.5):1;
+  const pm=want.length?Math.min(1,matched/poss):1;
+  const rN=items.length?items.reduce((s,o)=>s+(o.r-3.5)/1.5,0)/items.length:0,vN=items.length?items.reduce((s,o)=>s+o.value,0)/items.length:0;
+  const score=Math.round(52+46*Math.min(1,.5*vN/.62+.3*rN+.2*pm));
+  const rating=items.length?items.reduce((s,o)=>s+o.r,0)/items.length:0;
+  const suppliers=new Set(items.map(o=>o.name)).size;
+  return{f,h,t,a,items,total,single,bl,savings:single-total,score,rating,suppliers,over:total>trip.params.budget};
+}
+const which=(trip,sel)=>{const same=(a,b)=>a.flights===b.flights&&a.hotels===b.hotels&&a.transport===b.transport&&[...a.activities].sort().join()===[...b.activities].sort().join();const p=trip.packages.find(p=>same(p.sel,sel));return p?p.id:'custom'};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){}};
+
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function useReveal(){const ref=useRef(null);useEffect(()=>{const el=ref.current;if(!el)return;if(!('IntersectionObserver' in window)){el.classList.add('in');return}const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('in');io.disconnect()}},{threshold:.1});io.observe(el);return()=>io.disconnect()},[]);return ref}
+const Rv=({children,d=0,className='',style={},...r})=>{const ref=useReveal();return <div ref={ref} className={'rv '+className} style={{transitionDelay:d+'ms',...style}} {...r}>{children}</div>};
+function Count({to,pre='',suf=''}){const ref=useRef(null),[v,setV]=useState(reduced()?to:0);
+  useEffect(()=>{const el=ref.current;if(!el||reduced()){setV(to);return}let raf;const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);setV(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)},{threshold:.3});io.observe(el);return()=>{io.disconnect();cancelAnimationFrame(raf)}},[to]);
+  return <span ref={ref}>{pre}{v.toLocaleString('en-US')}{suf}</span>}
+const Mark=()=>(<svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke="#5CE1FF" strokeOpacity=".55"/><path d="M6 19C10 8 20 7 24 12" stroke="#EAF1FF" strokeWidth="1.4" strokeLinecap="round"/><circle cx="6" cy="19" r="2" fill="#5CE1FF"/><circle cx="24" cy="12" r="2" fill="#EAF1FF"/></svg>);
+function Nav({page,go,goSec}){
+  const [open,setOpen]=useState(false);
+  const L=[['Explore',()=>goSec('explore'),false],['Plan a Journey',()=>go('plan'),page==='plan'],['Optimization',()=>go('results'),page==='results'],['How It Works',()=>goSec('how'),false]];
+  const run=f=>()=>{setOpen(false);f()};
+  return(<nav className="top"><button className="logo" onClick={()=>go('home')} aria-label="Virtual Travel Agent home"><Mark/><span><b>Virtual Travel Agent</b><small>Powered by TravelMatch AI</small></span></button>
+   <div className="links">{L.map(([t,f,on])=>(<button key={t} className={on?'on':''} onClick={run(f)}>{t}</button>))}</div>
+   <div style={{display:'flex',gap:8,alignItems:'center'}}><button className="btn sm nbtn" onClick={()=>go('plan')}>Plan Your Journey</button><button className="burger" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close':'Menu'}</button></div>
+   {open&&<div className="menu">{L.map(([t,f])=>(<button key={t} onClick={run(f)}>{t}</button>))}<button style={{color:'var(--cyan)'}} onClick={run(()=>go('plan'))}>Plan Your Journey →</button></div>}</nav>);
+}
+function HeroViz({trip}){
+  const s=summarize(trip,trip.packages[1].sel);
+  const fan=(cx,cy,pts)=>pts.map(([x,y],i)=>(<g key={i}><line x1={cx} y1={cy} x2={x} y2={y} stroke="#5CE1FF" strokeOpacity=".28" strokeWidth=".8"/><circle cx={x} cy={y} r="3" fill="#EAF1FF"><animate attributeName="opacity" values=".25;1;.25" dur={3+i*.7+'s'} repeatCount="indefinite"/></circle></g>));
+  const nodes=[[304,171,'Flights',[[250,105],[312,90],[372,118]]],[522,400,'Hotels',[[566,345],[574,425],[540,468]]],[380,458,'Experiences',[[322,418],[422,508],[345,510]]],[236,492,'Transport',[[186,452],[190,530],[272,548]]]];
+  return(<div className="viz" role="img" aria-label="Animated map of one trip connecting flight, hotel, experience and transport suppliers">
+   <svg viewBox="0 0 600 600"><defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#4F8BFF" stopOpacity=".22"/><stop offset="1" stopColor="#4F8BFF" stopOpacity="0"/></radialGradient><linearGradient id="rt" x1="0" x2="1"><stop offset="0" stopColor="#4F8BFF"/><stop offset="1" stopColor="#5CE1FF"/></linearGradient></defs>
+    <circle cx="300" cy="300" r="290" fill="url(#gl)"/>
+    <circle cx="300" cy="300" r="232" fill="rgba(79,139,255,.05)" stroke="rgba(150,185,255,.22)"/>
+    {[70,140,200].map(r=><ellipse key={r} cx="300" cy="300" rx={r} ry="232" fill="none" stroke="rgba(150,185,255,.1)"/>)}
+    {[-140,-70,0,70,140].map(y=><ellipse key={y} cx="300" cy={300+y} rx={Math.sqrt(232*232-y*y)} ry="22" fill="none" stroke="rgba(150,185,255,.08)"/>)}
+    <circle cx="300" cy="300" r="272" fill="none" stroke="rgba(92,225,255,.35)" strokeDasharray="1 11" strokeLinecap="round"/>
+    {nodes.map(([x,y,l,p])=><g key={l}>{fan(x,y,p)}</g>)}
+    {[[490,250,522,400],[490,250,380,458],[490,250,236,492]].map((l,i)=><line key={i} x1={l[0]} y1={l[1]} x2={l[2]} y2={l[3]} stroke="#4F8BFF" strokeOpacity=".5" strokeWidth="1" strokeDasharray="3 5"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur={4+i+'s'} repeatCount="indefinite"/></line>)}
+    <path id="rt" d="M110 400C200 130 410 110 490 250" fill="none" stroke="url(#rt)" strokeWidth="2" strokeDasharray="7 7" strokeLinecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-56" dur="3s" repeatCount="indefinite"/></path>
+    <circle r="5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.01s" begin="0.4s" fill="freeze"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>
+    {[[110,400,'ORIGIN'],[490,250,'DESTINATION']].map(([x,y,l])=><g key={l}><circle cx={x} cy={y} r="4" fill="none" stroke="#5CE1FF"><animate attributeName="r" values="4;22" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/></circle><circle cx={x} cy={y} r="6" fill="#5CE1FF"/><text x={x} y={y+(l==='ORIGIN'?24:-16)} textAnchor="middle" fill="#93A3C6" fontSize="10" letterSpacing="2.4">{l}</text></g>)}
+    {nodes.map(([x,y,l])=><g key={l}><circle cx={x} cy={y} r="9" fill="#040913" stroke="#5CE1FF" strokeWidth="1.2"/><circle cx={x} cy={y} r="3.5" fill="#5CE1FF"/><text x={x} y={y+(l==='Flights'?-16:24)} textAnchor="middle" fill="#EAF1FF" fontSize="11" letterSpacing="1.2">{l.toUpperCase()}</text></g>)}
+   </svg>
+   <div className="chipf" style={{top:'3%',left:'45%'}}><span className="mut">{s.f.name}</span><b>{fmt(s.f.price)}</b></div>
+   <div className="chipf" style={{top:'87%',right:'0',animationDelay:'1.5s'}}><span className="mut">{s.h.name} · ★ {s.h.r.toFixed(1)}</span><b>{fmt(s.h.price)}</b></div>
+   <div className="chipf" style={{bottom:'3%',left:'10%',animationDelay:'3s',borderColor:'rgba(74,222,158,.5)'}}><span className="mut">Estimated savings</span><b style={{color:'var(--green)'}}>{s.savings>=0?'+':''}{fmt(s.savings)}</b></div>
+   <div className="chipf" style={{top:'30%',left:'-3%',animationDelay:'2.2s'}}><span className="mut">Optimization score</span><b style={{color:'var(--cyan)'}}>{s.score}/100</b></div>
+  </div>);
+}
+
+const ICAT=[['flights','Flights'],['hotels','Hotels'],['activities','Experiences'],['transport','Transportation']];
+const availTxt=o=>!o.avail?<span className="pill r">Sold out</span>:o.low?<span className="pill a">{o.seats} left</span>:<span className="pill g">Available</span>;
+function HeroSearch({form,setForm,search,err}){
+  const set=(k,v)=>setForm({...form,[k]:v});
+  return(<form className="hs rv in" onSubmit={e=>{e.preventDefault();if(!err)search(form)}} aria-label="Quick trip search">
+   <label>From<input id="qf" list="cities" value={form.from} onChange={e=>set('from',e.target.value)} placeholder="Delhi"/></label>
+   <label>Destination<input id="qt" list="cities" value={form.to} onChange={e=>set('to',e.target.value)} placeholder="Bali"/></label>
+   <label>Departure<input id="qd" type="date" value={form.dep} onChange={e=>set('dep',e.target.value)}/></label>
+   <label>Return<input id="qr" type="date" min={form.dep} value={form.ret} onChange={e=>set('ret',e.target.value)}/></label>
+   <label>Travelers<input id="qn" type="number" min="1" max="9" value={form.travelers} onChange={e=>set('travelers',Math.max(1,Math.min(9,+e.target.value||1)))}/></label>
+   <label>Budget (USD)<input id="qb" type="number" min="500" step="100" value={form.budget} onChange={e=>set('budget',+e.target.value||0)}/></label>
+   <button className="btn" disabled={!!err} title={err||''}>Find My Best Journey</button></form>);
+}
+function Intel({trip}){
+  const [cat,setCat]=useState('flights'),[pick,setPick]=useState(null);
+  const list=[...trip.cats[cat]].sort((a,b)=>(a.avail===b.avail?a.rank-b.rank:a.avail?-1:1));
+  const mx=Math.max(...list.map(o=>o.price)),av=list.filter(o=>o.avail),cheap=Math.min(...av.map(o=>o.price));
+  const cur=list.find(o=>o.id===pick)||list[0];
+  return(<div><div className="itab" role="tablist">{ICAT.map(([k,t])=>(<button key={k} role="tab" aria-selected={cat===k} className={cat===k?'on':''} onClick={()=>{setCat(k);setPick(null)}}>{t}</button>))}</div>
+   <div className="irow head"><span>Supplier</span><span>Price</span><span>Rating</span><span>Cancellation</span><span>Availability</span><span>Score</span></div>
+   {list.map(o=>(<div key={cat+o.id} className={'irow'+(cur.id===o.id?' on':'')} style={{opacity:o.avail?1:.55}} tabIndex={0} role="button" onClick={()=>setPick(o.id)} onKeyDown={e=>{if(e.key==='Enter')setPick(o.id)}}>
+     <span><b>{o.name}</b>{o.avail&&o.rank===1&&<span className="pill p" style={{marginLeft:8}}>Top ranked</span>}</span>
+     <span className="pr"><span style={{minWidth:58}}>{fmt(o.price)}</span><span className="bar"><i style={{width:o.price/mx*100+'%',background:o.avail&&o.price===cheap?'var(--green)':undefined}}/></span></span>
+     <span style={{color:'var(--amber)'}}>★ {o.r.toFixed(1)}</span><span><span className={'pill '+o.pc}>{o.policy}</span></span><span>{availTxt(o)}</span><b>{o.score}</b></div>))}
+   <div className="detail" key={cat+cur.id}><div><div className="eyebrow" style={{marginBottom:10}}>Benefits</div><ul className="pc">{cur.pro.map(x=><li className="pro" key={x}>{x}</li>)}</ul></div>
+    <div><div className="eyebrow" style={{marginBottom:10}}>Trade-offs</div><ul className="pc">{cur.con.map(x=><li className="con" key={x}>{x}</li>)}{!cur.avail&&<li className="con">Not available for these dates</li>}</ul></div>
+    <div><div className="eyebrow" style={{marginBottom:10}}>Optimization</div><div className="sm mut">{cur.avail?<>Ranks <b style={{color:'var(--fg)'}}>#{cur.rank}</b> of {av.length} available with an AI score of <b style={{color:'var(--cyan)'}}>{cur.score}</b>. {cur.price===cheap?'Lowest price in this category.':`${fmt(cur.price-cheap)} above the lowest price.`}</>:'Excluded from every package because it cannot be booked.'}</div></div></div></div>);
+}
+function Story({trip,form}){
+  const [i,setI]=useState(0);
+  useEffect(()=>{if(reduced())return;const t=setTimeout(()=>setI(x=>(x+1)%5),5000);return()=>clearTimeout(t)},[i]);
+  const s=summarize(trip,trip.packages[1].sel),fl=[...trip.cats.flights].sort((a,b)=>a.price-b.price),mx=fl[fl.length-1].price;
+  const S=[['01','Discover','Understand the destination and traveler preferences.'],['02','Compare','Analyze multiple suppliers and their offers.'],['03','Optimize','Combine the best options based on price, quality and preferences.'],['04','Explain','Show exactly why each supplier was selected.'],['05','Plan','Generate a complete optimized itinerary.']];
+  const panel=[
+   <div><div className="eyebrow">Your trip, understood</div><h3 style={{font:'400 34px var(--hd)',margin:'10px 0 18px'}}>{nice(trip.params.from)} to {nice(trip.params.to)}</h3>
+     {[['Dates',trip.params.dep+' to '+trip.params.ret],['Travelers',trip.n+''],['Budget',fmt(trip.params.budget)]].map(([a,b])=><div className="row sm" key={a} style={{padding:'9px 0',borderTop:'1px solid var(--line)'}}><span className="mut">{a}</span><b>{b}</b></div>)}
+     <div className="chips" style={{marginTop:16}}>{(trip.params.prefs.length?trip.params.prefs:['none']).map(p=><span key={p} className="pill p">{TAGNAME[p]||'No preferences set'}</span>)}</div></div>,
+   <div><div className="eyebrow">Flight offers compared</div><div style={{display:'grid',gap:18,marginTop:20}}>{fl.map(o=>(<div key={o.id} style={{opacity:o.avail?1:.5}}><div className="row sm"><span>{o.name}{!o.avail&&' (sold out)'}</span><b>{fmt(o.price)}</b></div><div className="bar" style={{height:6,marginTop:7}}><i style={{width:o.price/mx*100+'%'}}/></div></div>))}</div></div>,
+   <div><div className="eyebrow">Scoring model</div>{[['Price',45],['Rating',40],['Duration + preferences',15]].map(([a,w])=>(<div key={a} style={{marginTop:22}}><div className="row sm"><span>{a}</span><b>{w}%</b></div><div className="bar" style={{height:6,marginTop:7}}><i style={{width:w*2+'%'}}/></div></div>))}<div className="sm mut" style={{marginTop:24}}>Every supplier gets a score. The best combination is the highest score within your budget.</div></div>,
+   <div><div className="eyebrow">Why this supplier</div><p className="disp" style={{fontSize:28,lineHeight:1.2,margin:'16px 0 0'}}>“{s.f.name} ranks #{s.f.rank} of {trip.cats.flights.filter(o=>o.avail).length} available flights on value. {s.h.name} was chosen for its {s.h.r.toFixed(1)} rating and {s.h.policy.toLowerCase()}.”</p></div>,
+   <div><div className="eyebrow">Your itinerary</div><div style={{marginTop:16}}>{[['Fly',s.f],['Stay',s.h],['Move',s.t],...s.a.map(a=>['Do',a])].map(([l,o],k)=>(<div className="row sm" key={k} style={{padding:'11px 0',borderTop:'1px solid var(--line)'}}><span><span className="mut" style={{display:'inline-block',width:46}}>{l}</span>{o.name}</span><b>{fmt(o.price)}</b></div>))}<div className="row" style={{padding:'14px 0 0',borderTop:'1px solid var(--line2)'}}><span className="mut">Total</span><b style={{font:'400 34px var(--hd)'}}>{fmt(s.total)}</b></div></div></div>];
+  return(<div className="story"><div role="tablist">{S.map(([n,t,d],k)=>(<button key={t} role="tab" aria-selected={i===k} className={'st'+(i===k?' on':'')} onClick={()=>setI(k)}>{i===k&&<span className="pg" key={'p'+i}/>}<h3><i>{n} —</i>{t}</h3><p>{d}</p></button>))}</div><div className="spanel" key={i}>{panel[i]}</div></div>);
+}
+function Chain({trip}){
+  const [st,setSt]=useState('value');
+  const pkg=trip.packages.find(p=>p.id===st),s=summarize(trip,pkg.sel);
+  const STR=[['cheap','Lowest price','Cheapest available supplier in every category.'],['prem','Best rating','Highest-rated supplier in every category.'],['value','Best value','Highest value score: price, rating, duration and preferences.']];
+  const nodes=[['Flight','flights',[s.f]],['Hotel','hotels',[s.h]],['Activities','activities',s.a],['Transport','transport',[s.t]]];
+  const low=nodes.reduce((n,[,,os])=>n+os.filter(o=>o.low).length,0);
+  return(<div><div className="itab" role="tablist">{STR.map(([k,t])=>(<button key={k} role="tab" aria-selected={st===k} className={st===k?'on':''} onClick={()=>setSt(k)}>{t}</button>))}</div>
+   <p className="sm mut" style={{margin:'16px 0 0'}}>{STR.find(x=>x[0]===st)[2]}</p>
+   <div className="chain" key={st}>{nodes.map(([l,c,os],i)=>(<div className="node rise" key={c} style={{animationDelay:i*90+'ms'}}><div className="eyebrow">{l}</div>
+     {os.length?os.map(o=>{const av=trip.cats[c].filter(x=>x.avail),cheap=Math.min(...av.map(x=>x.price)),top=Math.max(...av.map(x=>x.r));return(<div key={o.id} style={{marginTop:14}}><b style={{fontSize:17}}>{o.name}</b><div className="row sm" style={{marginTop:4}}><span style={{color:'var(--amber)'}}>★ {o.r.toFixed(1)}</span><b>{fmt(o.price)}</b></div><div className="chips" style={{marginTop:8,gap:5}}>{o.price===cheap&&<span className="pill g">Lowest price</span>}{o.r===top&&<span className="pill p">Best rating</span>}{availTxt(o)}</div></div>)}):<div className="sm mut" style={{marginTop:14}}>None selected</div>}
+     <div className="alt">{trip.cats[c].map(o=><i key={o.id} className={os.some(x=>x.id===o.id)?'on':''} style={{opacity:o.avail?1:.4}}>{o.name.split(' ')[0]}</i>)}</div></div>))}</div>
+   <div className="grid g4" style={{marginTop:16}}>{[['Package total',fmt(s.total),'var(--fg)',s.suppliers+' suppliers combined'],['Estimated savings',s.savings>=0?fmt(s.savings):'+'+fmt(-s.savings),s.savings>=0?'var(--green)':'var(--amber)','vs '+fmt(s.single)+' single supplier'],['Optimization score',s.score+'/100','var(--cyan)','across '+s.items.length+' picks'],['Availability',low?low+' low stock':'All available',low?'var(--amber)':'var(--green)','for your dates']].map(([a,b,c,d])=>(<div className="card" key={a}><div className="xs mut">{a}</div><div style={{font:'400 34px var(--hd)',color:c}}>{b}</div><div className="xs mut">{d}</div></div>))}</div></div>);
+}
+function Landing({go,goSec,form,setForm,search,err}){
+  const p={...form,from:form.from||'Delhi',to:form.to||'Bali',dep:form.dep||addDays(30),ret:form.ret>form.dep?form.ret:addDays(37)};
+  const trip=useMemo(()=>buildTrip(p),[p.from,p.to,p.dep,p.ret,p.travelers,p.prefs.join()]);
+  const avgSave=Math.round(trip.packages.slice(0,2).map(k=>summarize(trip,k.sel).savings).reduce((a,b)=>a+b,0)/2);
+  return(<div className="shell">
+   <section className="hero"><div><span className="eyebrow rise">Virtual Travel Agent · Powered by TravelMatch AI</span>
+     <h1 className="rise" style={{animationDelay:'.1s'}}>One journey.<br/>Every supplier.<br/><em>One perfect plan.</em></h1>
+     <p className="lead rise" style={{animationDelay:'.25s'}}>Your AI travel agent compares hundreds of possibilities, connects the best suppliers and builds a journey optimized around you.</p>
+     <div className="rise" style={{display:'flex',gap:12,flexWrap:'wrap',animationDelay:'.4s'}}><button className="btn" onClick={()=>go('plan')}>Plan My Journey</button><button className="btn ghost" onClick={()=>goSec('optimization')}>Explore Optimization</button></div></div>
+    <HeroViz trip={trip}/></section>
+   <div className="eyebrow" style={{margin:'0 0 12px'}}>Interactive trip search</div>
+   <HeroSearch form={form} setForm={setForm} search={search} err={err}/>
+   <Rv className="stats">{[[<Count to={16}/>,'demo suppliers compared'],[<Count to={4*4*4*6}/>,'possible itineraries per search'],[<Count to={3}/>,'optimized packages'],[<Count to={Math.max(0,avgSave)} pre="$"/>,'avg. estimated savings on this trip']].map(([n,l],i)=><div key={i}><b>{n}</b><span>{l}</span></div>)}</Rv>
+   <section className="sec" id="explore"><Rv><span className="eyebrow">Supplier intelligence</span><h2 style={{marginTop:16}}>One destination.<br/><em>Multiple possibilities.</em></h2><p className="lead">Every supplier is priced, rated and scored side by side for {nice(trip.params.to)}. Click any row to see why it ranks where it does.</p></Rv><Rv d={120} style={{marginTop:20}}><Intel trip={trip}/></Rv></section>
+   <section className="sec" id="how"><Rv><span className="eyebrow">How optimization works</span><h2 style={{marginTop:16}}>From a wish<br/>to <em>a plan.</em></h2></Rv><Rv d={100}><Story trip={trip} form={p}/></Rv></section>
+   <section className="sec" id="optimization"><Rv><span className="eyebrow">Optimization visualization</span><h2 style={{marginTop:16}}>Four suppliers.<br/><em>One connected package.</em></h2><p className="lead">Flight, hotel, activities and transport come from different suppliers. Switch strategy to see how the combination, the total and the savings change.</p></Rv><Rv d={120}><Chain trip={trip}/></Rv></section>
+   <section className="cta"><Rv><h2>Your next journey deserves <em>a smarter plan.</em></h2><button className="btn" style={{padding:'16px 34px',fontSize:16}} onClick={()=>go('plan')}>Build My Journey</button></Rv></section>
+   <footer><span>Virtual Travel Agent · Powered by TravelMatch AI</span><span>Demo prototype with simulated supplier data. No real bookings or payments.</span></footer></div>);
+}
+
+function Planner({init,onSearch}){
+  const [p,setP]=useState(init);
+  const set=(k,v)=>setP(s=>({...s,[k]:v}));
+  const tog=k=>set('prefs',p.prefs.includes(k)?p.prefs.filter(x=>x!==k):[...p.prefs,k]);
+  const err=formError(p);
+  return(<div className="shell" style={{padding:'56px 0 30px'}}>
+   <span className="eyebrow">Plan a journey</span><h1 className="disp" style={{fontSize:'clamp(44px,6.4vw,84px)',margin:'16px 0 14px'}}>Where to <em>next?</em></h1>
+   <p className="mut" style={{margin:'0 0 36px',maxWidth:520,fontSize:17}}>Tell us the basics. TravelMatch AI searches every supplier and builds three optimized packages for you.</p>
+   <div className="grid split" style={{alignItems:'start'}}>
+   <form className="card form" style={{padding:30}} onSubmit={e=>{e.preventDefault();if(!err)onSearch(p)}}>
+    <label className="f">Origin city<input id="from" className="in" list="cities" value={p.from} onChange={e=>set('from',e.target.value)} placeholder="e.g. Delhi"/></label>
+    <label className="f">Destination city<input id="to" className="in" list="cities" value={p.to} onChange={e=>set('to',e.target.value)} placeholder="e.g. Bali"/></label>
+    <label className="f">Departure date<input id="dep" type="date" className="in" value={p.dep} onChange={e=>set('dep',e.target.value)}/></label>
+    <label className="f">Return date<input id="ret" type="date" className="in" min={p.dep} value={p.ret} onChange={e=>set('ret',e.target.value)}/></label>
+    <label className="f">Travelers
+      <div className="row" style={{justifyContent:'flex-start',gap:12}}><button type="button" className="btn ghost sm" onClick={()=>set('travelers',Math.max(1,p.travelers-1))} aria-label="Fewer travelers">−</button><b style={{minWidth:100,textAlign:'center',color:'var(--fg)',fontSize:16,letterSpacing:0,textTransform:'none'}}>{p.travelers} traveler{p.travelers>1?'s':''}</b><button type="button" className="btn ghost sm" onClick={()=>set('travelers',Math.min(9,p.travelers+1))} aria-label="More travelers">+</button></div></label>
+    <label className="f">Total budget: <b style={{color:'var(--cyan)',letterSpacing:0}}>{fmt(p.budget)}</b><input id="budget" type="range" min="500" max="10000" step="100" value={Math.max(500,Math.min(10000,p.budget))} onChange={e=>set('budget',+e.target.value)}/></label>
+    <div className="span2"><div className="xs mut" style={{marginBottom:10,letterSpacing:'.14em',textTransform:'uppercase',fontWeight:500}}>Travel preferences</div><div className="chips">{PREFS.map(([k,t])=>(<button type="button" key={k} className={'chip'+(p.prefs.includes(k)?' on':'')} aria-pressed={p.prefs.includes(k)} onClick={()=>tog(k)}>{t}</button>))}</div></div>
+    {err&&<div className="span2 pill r" role="alert" style={{justifySelf:'start'}}>{err}</div>}
+    <div className="span2"><button className="btn" style={{width:'100%',padding:16,fontSize:15.5}} disabled={!!err}>Find My Best Journey</button></div>
+   </form>
+   <aside className="card" style={{display:'grid',gap:20}}><div className="eyebrow">What happens next</div>
+    {[['Compare','16 demo suppliers across flights, hotels, experiences and transport.'],['Optimize','Three packages: lowest price, best value and premium.'],['Explain','A clear reason for every supplier we pick.']].map(([a,b],i)=>(<div key={a} style={{display:'grid',gridTemplateColumns:'34px 1fr',gap:10,borderTop:i?'1px solid var(--line)':'0',paddingTop:i?18:0}}><span className="eyebrow" style={{paddingTop:3}}>0{i+1}</span><div><b>{a}</b><div className="sm mut">{b}</div></div></div>))}</aside></div></div>);
+}
+const formError=p=>!p.from||!p.to?'Enter an origin and a destination.':p.from.trim().toLowerCase()===p.to.trim().toLowerCase()?'Origin and destination must differ.':!p.dep||!p.ret||p.ret<=p.dep?'Return date must be after departure.':'';
+function Loading({to}){
+  const S=['Querying 16 supplier feeds','Normalizing names and prices','Matching duplicates and equivalent options','Scoring supplier reliability','Building optimized packages'];
+  const [i,setI]=useState(0);
+  useEffect(()=>{const t=setInterval(()=>setI(x=>Math.min(x+1,S.length)),520);return()=>clearInterval(t)},[]);
+  return(<div className="load shell"><div><div className="orb"/><h2 style={{fontSize:'clamp(32px,4.4vw,48px)',marginBottom:10}}>Optimizing your trip to <em>{to}</em></h2><p className="mut" style={{marginTop:0}}>Comparing suppliers across flights, hotels, transport and activities</p>
+   <div style={{marginTop:22}}>{S.map((s,k)=>(<div key={s} className={'step'+(k<i?' done':'')} style={{opacity:k<=i?1:.35,transition:'opacity .4s'}}>{k<i?'✓':k===i?'…':'·'} {s}</div>))}</div></div></div>);
+}
+
+const durLabel=o=>o.cat==='flights'?hm(o.dur)+(o.tags.includes('direct')?' · Nonstop':' · 1 stop'):o.cat==='hotels'?o.dur+' night'+(o.dur>1?'s':''):o.cat==='transport'?hm(o.dur)+' airport transfer':hm(o.dur);
+const availPill=o=>!o.avail?<span className="pill r">Sold out</span>:o.low?<span className="pill a">Only {o.seats} left</span>:<span className="pill g">Available</span>;
+function OptionCard({o,on,onPick,best,i}){
+  return(<div className={'card opt rise'+(on?' sel':'')} style={{animationDelay:i*50+'ms',opacity:o.avail?1:.62}}>
+    <div className="row" style={{alignItems:'flex-start'}}><div><h3 style={{fontSize:18}}>{o.name}</h3><div className="xs mut" style={{marginTop:2}}>{o.avail?<>Rank <b style={{color:'var(--cyan)'}}>#{o.rank}</b> · AI score <b style={{color:'var(--fg)'}}>{o.score}</b></>:'Unranked'} · {o.cat==='hotels'?'whole stay':'all travelers'}</div></div><div style={{textAlign:'right'}}><div style={{font:'700 24px var(--hd)'}}>{fmt(o.price)}</div>{best&&<span className="pill p">Best value</span>}</div></div>
+    <div className="meta"><div><span className="xs mut">Rating</span><b style={{color:'var(--amber)'}}>★ {o.r.toFixed(1)}</b></div><div><span className="xs mut">Duration</span><b style={{fontSize:13}}>{durLabel(o)}</b></div><div><span className="xs mut">Status</span><div style={{marginTop:2}}>{availPill(o)}</div></div></div>
+    <div className="row sm"><span className="mut">Cancellation</span><span className={'pill '+o.pc}>{o.policy}</span></div><ul className="pc">{o.pro.map(x=><li className="pro" key={x}>{x}</li>)}{o.con.map(x=><li className="con" key={x}>{x}</li>)}</ul>
+    {o.match>0&&<div className="chips">{o.tags.filter(t=>t&&TAGNAME[t]).map(t=><span key={t} className="pill g">{TAGNAME[t]}</span>)}</div>}
+    <button className={'btn sm'+(on?' ':' ghost')} disabled={!o.avail} onClick={onPick}>{!o.avail?'Unavailable':on?'✓ Selected':o.cat==='activities'?'Add to trip':'Select'}</button>
+  </div>);
+}
+function Suppliers({trip,sel,pick}){
+  const [cat,setCat]=useState('flights');
+  const list=trip.cats[cat];
+  const mx=Math.max(...list.map(o=>o.price)),mn=Math.min(...list.map(o=>o.price));
+  const [f,setF]=useState({sort:'value',max:null,rate:0,avail:false,cancel:false,match:false});
+  const [view,setView]=useState('cards');
+  const cap=f.max==null||f.max>mx?mx:f.max;
+  const shown=useMemo(()=>{
+    let l=list.filter(o=>o.price<=cap&&o.r>=f.rate&&(!f.avail||o.avail)&&(!f.cancel||o.free)&&(!f.match||o.match>0));
+    const k={price:(a,b)=>a.price-b.price,rating:(a,b)=>b.r-a.r,dur:(a,b)=>a.dur-b.dur,value:(a,b)=>b.value-a.value}[f.sort];
+    return [...l].sort(k);
+  },[list,f,cap]);
+  const top=[...list].filter(o=>o.avail).sort((a,b)=>b.value-a.value)[0];
+  const isOn=o=>cat==='activities'?sel.activities.includes(o.id):sel[cat]===o.id;
+  const reset=()=>setF({sort:'value',max:null,rate:0,avail:false,cancel:false,match:false});
+  return(<div>
+   <div className="chips" style={{marginBottom:14}}>{CATS.map(([k,t,e])=>(<button key={k} className={'chip'+(cat===k?' on':'')} onClick={()=>{setCat(k);reset()}}>{e} {t}</button>))}</div>
+   <div className="card filters">
+    <label className="f">Sort by<select className="in" value={f.sort} onChange={e=>setF({...f,sort:e.target.value})}><option value="value">AI value score</option><option value="price">Price: low to high</option><option value="rating">Rating</option><option value="dur">Shortest duration</option></select></label>
+    <label className="f" style={{minWidth:170}}>Max price: <b style={{color:'var(--fg)'}}>{fmt(cap)}</b><input type="range" min={mn} max={mx} step="10" value={cap} onChange={e=>setF({...f,max:+e.target.value})}/></label>
+    <label className="f">Min rating<select className="in" value={f.rate} onChange={e=>setF({...f,rate:+e.target.value})}><option value="0">Any</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select></label>
+    <button className={'chip'+(f.avail?' on':'')} onClick={()=>setF({...f,avail:!f.avail})}>Available only</button>
+    <button className={'chip'+(f.cancel?' on':'')} onClick={()=>setF({...f,cancel:!f.cancel})}>Free cancellation</button>
+    <button className={'chip'+(f.match?' on':'')} onClick={()=>setF({...f,match:!f.match})}>Matches my preferences</button>
+    <button className="btn ghost sm" onClick={reset}>Reset</button><div className="chips" style={{marginLeft:'auto'}}>{[['cards','Cards'],['table','Compare table']].map(([k,t])=><button key={k} className={'chip'+(view===k?' on':'')} onClick={()=>setView(k)}>{t}</button>)}</div>
+   </div>
+   <div className="sm mut" style={{margin:'0 0 12px'}}>{shown.length} of {list.length} suppliers shown{cat==='activities'?' · pick up to 3 activities':''}</div>
+   {shown.length&&view==='table'?<div className="card scroll"><table><thead><tr><th>Rank</th><th>Supplier</th><th>Price</th><th>Rating</th><th>Cancellation</th><th>Duration</th><th>Benefits</th><th>Score</th><th></th></tr></thead><tbody>{shown.map(o=>{const on=isOn(o),minP=Math.min(...shown.filter(x=>x.avail).map(x=>x.price));return(<tr key={o.id} style={{opacity:o.avail?1:.55,background:on?'rgba(34,211,238,.1)':'none'}}><td>{o.rank?'#'+o.rank:'–'}</td><td><b>{o.name}</b> {!o.avail&&<span className="pill r">Sold out</span>}</td><td style={{fontWeight:700,color:o.avail&&o.price===minP?'var(--green)':undefined}}>{fmt(o.price)}</td><td style={{color:'var(--amber)'}}>★ {o.r.toFixed(1)}</td><td><span className={'pill '+o.pc}>{o.policy}</span></td><td>{durLabel(o)}</td><td style={{whiteSpace:'normal',minWidth:200}}>{o.pro.join(' · ')}</td><td><b>{o.score}</b></td><td><button className={'btn sm'+(on?'':' ghost')} disabled={!o.avail} onClick={()=>pick(cat,o.id)}>{on?'✓ Selected':cat==='activities'?'Add':'Select'}</button></td></tr>)})}</tbody></table></div>:shown.length?<div className="grid g2">{shown.map((o,i)=><OptionCard key={o.id} o={o} i={i} on={isOn(o)} best={top&&top.id===o.id} onPick={()=>pick(cat,o.id)}/>)}</div>:<div className="card mut" style={{textAlign:'center'}}>No suppliers match these filters. Try resetting them.</div>}
+  </div>);
+}
+function Ring({v,size=84,color='var(--cyan)'}){
+  const r=size/2-8,c=2*Math.PI*r;
+  return(<svg width={size} height={size} role="img" aria-label={'Score '+v}><circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="8"/><circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c*(1-v/100)} transform={`rotate(-90 ${size/2} ${size/2})`} style={{transition:'stroke-dashoffset 1s'}}/><text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" fill="var(--fg)" style={{font:'700 22px var(--hd)'}}>{v}</text></svg>);
+}
+function Packages({trip,sel,setSel,go}){
+  const cur=which(trip,sel);
+  return(<div><div className="grid g3">{trip.packages.map((p,i)=>{
+    const s=summarize(trip,p.sel),on=cur===p.id;
+    return(<div key={p.id} className={'card pk rise'+(on?' sel':'')+(p.id==='value'?' best':'')} style={{animationDelay:i*90+'ms'}}>
+      {p.id==='value'&&<span className="ribbon">Recommended</span>}<div className="row"><span className={'pill '+p.color}>{p.tag}</span>{s.over&&<span className="pill r">Over budget</span>}</div>
+      <h3 style={{fontSize:22}}>{p.title}</h3><div className="mut sm" style={{minHeight:40}}>{p.desc}</div>
+      <div className="row" style={{alignItems:'flex-end'}}><div><div className="price">{fmt(s.total)}</div><div className="xs mut">total for {trip.n} traveler{trip.n>1?'s':''}</div></div><Ring v={s.score} size={74}/></div>
+      <div className="row sm"><span className="mut">Est. savings vs single supplier</span><b style={{color:s.savings>=0?'var(--green)':'var(--amber)'}}>{s.savings>=0?fmt(s.savings):'+'+fmt(-s.savings)+' upgrade'}</b></div>
+      <div style={{display:'grid',gap:6,fontSize:13}}>{[['✈️',s.f],['🏨',s.h],['🚆',s.t],...s.a.map(a=>['🎟️',a])].map(([e,o],k)=>(<div className="row" key={k} style={{background:'rgba(7,11,31,.45)',borderRadius:10,padding:'7px 10px'}}><span>{e} {o.name}</span><b>{fmt(o.price)}</b></div>))}</div>
+      <div className="xs mut">{s.suppliers} different suppliers combined</div>
+      <button className={'btn'+(on?'':' ghost')} onClick={()=>setSel(p.sel)}>{on?'✓ Selected':'Select package'}</button>
+    </div>);})}</div>
+   <div className="card" style={{marginTop:16,display:'flex',justifyContent:'space-between',gap:12,alignItems:'center',flexWrap:'wrap'}}><span className="mut sm">Want to tweak a package? Swap any supplier and totals update instantly.</span><button className="btn ghost sm" onClick={()=>go('suppliers')}>Customize suppliers</button></div></div>);
+}
+
+const CC=['var(--blue)','var(--cyan)','var(--purple)','var(--amber)'];
+function Compare({trip,sel}){
+  const s=summarize(trip,sel),parts=[s.f.price,s.h.price,s.t.price,s.a.reduce((x,o)=>x+o.price,0)],tot=parts.reduce((a,b)=>a+b,0)||1;
+  const R=54,C=2*Math.PI*R;let off=0;
+  const pk=trip.packages.map(p=>({...p,s:summarize(trip,p.sel)}));
+  return(<div className="grid g2">
+   <div className="card span2" style={{gridColumn:'1/-1'}}><h3>Price comparison by supplier</h3><div className="sm mut" style={{marginBottom:12}}>Highlighted bars are in your current selection.</div>
+    <div className="grid g2">{CATS.map(([c,t,e])=>{const l=[...trip.cats[c]].sort((a,b)=>a.price-b.price),mx=Math.max(...l.map(o=>o.price));
+      return(<div key={c}><div style={{fontWeight:600,marginBottom:8}}>{e} {t}</div>{l.map(o=>{const on=c==='activities'?sel.activities.includes(o.id):sel[c]===o.id;return(<div key={o.id} style={{marginBottom:8,opacity:o.avail?1:.5}}><div className="row xs"><span style={{color:on?'var(--fg)':'var(--mut)',fontWeight:on?600:400}}>{o.name}{!o.avail&&' (sold out)'}</span><b>{fmt(o.price)}</b></div><div className="bar"><i style={{width:o.price/mx*100+'%',background:on?'var(--grad)':'rgba(163,174,214,.35)'}}/></div></div>)})}</div>);})}</div></div>
+   <div className="card" style={{gridColumn:'1/-1'}}><h3>Supplier rankings</h3><div className="sm mut" style={{marginBottom:12}}>AI score blends price (45%), rating (40%) and duration plus preference matches (15%). Sold-out suppliers are not ranked.</div>
+    <div className="grid g4">{CATS.map(([c,t,e])=>(<div key={c}><div style={{fontWeight:600,marginBottom:8}}>{e} {t}</div>{[...trip.cats[c]].filter(o=>o.avail).sort((a,b)=>a.rank-b.rank).map(o=>{const on=c==='activities'?sel.activities.includes(o.id):sel[c]===o.id;return(<div key={o.id} style={{marginBottom:9}}><div className="row xs"><span style={{color:on?'var(--fg)':'var(--mut)',fontWeight:on?700:400}}>#{o.rank} {o.name}{on&&' ✓'}</span><b>{o.score}</b></div><div className="bar"><i style={{width:o.score+'%',background:on?'var(--grad)':'rgba(163,174,214,.35)'}}/></div></div>)})}</div>))}</div></div>
+   <div className="card"><h3>Price breakdown</h3><div style={{display:'flex',gap:18,alignItems:'center',flexWrap:'wrap',marginTop:10}}>
+    <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Price breakdown donut"><g transform="rotate(-90 75 75)">{parts.map((v,i)=>{const len=v/tot*C,el=<circle key={i} cx="75" cy="75" r={R} fill="none" stroke={CC[i]} strokeWidth="18" strokeDasharray={`${Math.max(0,len-2)} ${C}`} strokeDashoffset={-off}/>;off+=len;return el})}</g><text x="75" y="70" textAnchor="middle" fill="var(--mut)" fontSize="11">Total</text><text x="75" y="90" textAnchor="middle" fill="var(--fg)" style={{font:'400 22px var(--hd)'}}>{fmt(s.total)}</text></svg>
+    <div style={{display:'grid',gap:8,flex:1,minWidth:150}}>{CATS.map(([c,t],i)=>(<div className="row sm" key={c}><span><i style={{display:'inline-block',width:10,height:10,borderRadius:3,background:CC[i],marginRight:8}}/>{t}</span><b>{fmt(parts[i])} <span className="mut xs">{Math.round(parts[i]/tot*100)}%</span></b></div>))}</div></div></div>
+   <div className="card"><h3>Estimated savings</h3><div className="sm mut" style={{marginBottom:12}}>Compared with booking everything from one supplier (simulated bundle estimate)</div>
+    {[['Single-supplier bundle',s.single,'rgba(163,174,214,.4)'],['TravelMatch mix',s.total,'var(--grad)']].map(([l,v,b])=>(<div key={l} style={{marginBottom:12}}><div className="row sm"><span>{l}</span><b>{fmt(v)}</b></div><div className="bar"><i style={{width:v/Math.max(s.single,s.total)*100+'%',background:b}}/></div></div>))}
+    <div className="scroll"><table><thead><tr><th>Category</th><th>Baseline</th><th>Yours</th><th>Diff</th></tr></thead><tbody>{CATS.map(([c,t],i)=>{const d=s.bl[c]-parts[i];return(<tr key={c}><td>{t}</td><td>{fmt(s.bl[c])}</td><td>{fmt(parts[i])}</td><td style={{color:d>=0?'var(--green)':'var(--amber)',fontWeight:600}}>{d>=0?'-':'+'}{fmt(Math.abs(d))}</td></tr>)})}</tbody></table></div>
+    <div className="xs mut" style={{margin:'8px 0'}}>Baseline = average available price per category plus a 12% one-stop bundle markup, since one supplier rarely has the best price everywhere.</div>
+    <div className="row" style={{marginTop:6}}><span className="mut">{s.savings>=0?'You save':'Premium upgrade'}</span><b style={{font:'400 38px var(--hd)',color:s.savings>=0?'var(--green)':'var(--amber)'}}>{fmt(Math.abs(s.savings))}</b></div></div>
+   <div className="card"><h3>Supplier ratings</h3><div style={{display:'grid',gap:10,marginTop:12}}>{s.items.map(o=>(<div key={o.cat+o.id}><div className="row xs"><span>{o.name}</span><b style={{color:'var(--amber)'}}>★ {o.r.toFixed(1)}</b></div><div className="bar"><i style={{width:o.r/5*100+'%',background:'linear-gradient(90deg,#FBBF24,#FB7185)'}}/></div></div>))}</div></div>
+   <div className="card"><h3>Optimization score</h3><div className="sm mut" style={{marginBottom:12}}>Weighted: price 45%, rating 40%, duration and preferences 15%</div>
+    <div style={{display:'flex',alignItems:'center',gap:18,flexWrap:'wrap'}}><Ring v={s.score} size={110}/><div style={{display:'grid',gap:10,flex:1,minWidth:160}}>{pk.map(p=>(<div key={p.id}><div className="row xs"><span>{p.title}</span><b>{p.s.score}</b></div><div className="bar"><i style={{width:p.s.score+'%'}}/></div></div>))}</div></div></div>
+  </div>);
+}
+function AI({trip,sel}){
+  const [rk,setRk]=useState(0);
+  const s=summarize(trip,sel),want=trip.params.prefs.map(t=>TAGNAME[t].toLowerCase());
+  const why=(o)=>{const l=trip.cats[o.cat].filter(x=>x.avail).sort((a,b)=>b.value-a.value),rk=l.findIndex(x=>x.id===o.id)+1,cheapest=[...l].sort((a,b)=>a.price-b.price)[0];
+    const m=o.tags.filter(t=>trip.params.prefs.includes(t)).map(t=>TAGNAME[t].toLowerCase());
+    return `${o.name} (${fmt(o.price)}, ${o.r.toFixed(1)} stars) ranks #${rk} of ${l.length} available options on value. ${o.id===cheapest.id?'It is also the lowest price in this category.':`The lowest price is ${fmt(cheapest.price)}, but it comes with a lower rating or weaker terms.`} Cancellation: ${o.policy.toLowerCase()}.${m.length?` It matches your preference for ${m.join(' and ')}.`:''}`};
+  const trade=(o)=>{const c=[...trip.cats[o.cat].filter(x=>x.avail)].sort((a,b)=>a.price-b.price)[0],d=o.r-c.r;return o.id===c.id?`${o.name} is the lowest price (${fmt(o.price)}).`:`${o.name} costs ${fmt(o.price-c.price)} more than ${c.name}, in exchange for a ${d>=0?'+':''}${d.toFixed(1)} rating difference and ${o.policy.toLowerCase()} terms.`};
+  const pct=s.single?Math.round(Math.abs(s.savings)/s.single*100):0;
+  const secs=[['Summary',`I compared ${trip.cats.flights.length*4} supplier offers for your ${trip.days}-day trip from ${nice(trip.params.from)} to ${nice(trip.params.to)} and scored each on price, rating, duration, availability and your preferences${want.length?` (${want.join(', ')})`:''}. ${s.over?`This selection is ${fmt(s.total-trip.params.budget)} over your ${fmt(trip.params.budget)} budget. Try the Cheapest Option or swap a supplier.`:`It stays within your ${fmt(trip.params.budget)} budget with ${fmt(trip.params.budget-s.total)} to spare.`}`],
+   ['Flight',why(s.f)],['Hotel',why(s.h)],['Local transport',why(s.t)],['Activities',s.a.length?s.a.map(why).join(' '):'No activities are selected yet. Add one from the Suppliers tab.'],
+   ['Why this beats one supplier',`A single provider rarely has the best price and quality in every category. Booking everything from one supplier would cost about ${fmt(s.single)}. This mix of ${s.suppliers} suppliers costs ${fmt(s.total)} with an average rating of ${s.rating.toFixed(1)} stars and an optimization score of ${s.score}/100.`],
+   ['Estimated savings',s.savings>=0?`You save an estimated ${fmt(s.savings)} (${pct}%) compared with the single-supplier baseline.`:`This selection costs ${fmt(-s.savings)} more than the baseline (${pct}%), a deliberate trade for higher-rated upgrades.`],
+   ['Trade-offs considered',s.items.map(trade).join(' ')]];
+  return(<div className="grid split">
+   <div className="card ai"><div className="row" style={{alignItems:'flex-start',flexWrap:'wrap',gap:16}}><div><div className="eyebrow">Travel intelligence report</div><h3 className="disp" style={{font:'400 40px/1.05 var(--hd)',marginTop:12}}>{nice(trip.params.from)} → {nice(trip.params.to)}</h3><div className="xs mut" style={{marginTop:8}}>Generated from the scoring model, not a live language model</div></div><div style={{display:'flex',gap:14,alignItems:'center'}}><Ring v={s.score} size={78}/><button className="btn ghost sm" onClick={()=>setRk(rk+1)}>Replay</button></div></div>
+    <div style={{marginTop:26}} key={rk}>{secs.map(([l,t],i)=>(<div className="rp" key={l} style={{animationDelay:i*110+'ms'}}><span className="lbl">{l}</span><p>{t}</p></div>))}</div></div>
+   <div style={{display:'grid',gap:16,alignContent:'start',gridTemplateColumns:'minmax(0,1fr)'}}>
+    <div className="card"><h3 style={{marginBottom:12}}>Signals considered</h3><div className="chips">{['Price','Rating','Duration','Availability','Supplier reliability','Your preferences'].map(x=><span key={x} className="pill p">{x}</span>)}</div></div>
+    <div className="card"><h3 style={{marginBottom:10}}>Single supplier vs TravelMatch</h3><div className="scroll"><table><thead><tr><th></th><th>One supplier</th><th>TravelMatch</th></tr></thead><tbody>
+     <tr><td>Total cost</td><td>{fmt(s.single)}</td><td style={{color:'var(--green)',fontWeight:600}}>{fmt(s.total)}</td></tr>
+     <tr><td>Suppliers</td><td>1</td><td>{s.suppliers}</td></tr>
+     <tr><td>Best price per category</td><td>Rarely</td><td>Matched</td></tr>
+     <tr><td>Explainable</td><td>No</td><td>Yes</td></tr></tbody></table></div></div></div></div>);
+}
+function Booking({trip,sel,onConfirm}){
+  const s=summarize(trip,sel),p=trip.params;
+  const rows=[['✈️ Flight',s.f],['🏨 Hotel',s.h],['🚆 Local transport',s.t],...s.a.map(a=>['🎟️ Activity',a])];
+  return(<div className="grid split">
+   <div className="card"><h3>Booking summary</h3><div className="sm mut" style={{margin:'4px 0 14px'}}>{nice(p.from)} → {nice(p.to)} · {p.dep} to {p.ret} · {trip.n} traveler{trip.n>1?'s':''}</div>
+    <div style={{display:'grid',gap:8}}>{rows.map(([l,o],i)=>(<div key={i} className="row" style={{background:'rgba(7,11,31,.5)',borderRadius:12,padding:'12px 14px'}}><div><div className="xs mut">{l}</div><b>{o.name}</b><div className="xs mut">★ {o.r.toFixed(1)} · {durLabel(o)}</div></div><b>{fmt(o.price)}</b></div>))}
+    {!s.a.length&&<div className="pill a" style={{justifySelf:'start'}}>No activities added yet</div>}</div></div>
+   <div className="card" style={{alignSelf:'start'}}><h3>Total</h3><div style={{font:'400 50px var(--hd)',margin:'6px 0'}}>{fmt(s.total)}</div>
+    <div className="row sm"><span className="mut">Single-supplier estimate</span><span style={{textDecoration:'line-through'}}>{fmt(s.single)}</span></div>
+    <div className="row" style={{margin:'8px 0 14px'}}><span className="mut sm">Estimated savings</span><b style={{color:s.savings>=0?'var(--green)':'var(--amber)',fontSize:20}}>{s.savings>=0?fmt(s.savings):'+'+fmt(-s.savings)+' upgrade'}</b></div>
+    {s.over&&<div className="pill r" style={{marginBottom:12}}>{fmt(s.total-p.budget)} over budget</div>}
+    <button className="btn" style={{width:'100%',padding:15}} onClick={onConfirm} disabled={!s.items.length}>Confirm Trip</button>
+    <div className="xs mut" style={{marginTop:10}}>Demo only. No payment is taken and nothing is booked.</div></div></div>);
+}
+function Results({trip,go}){
+  const [tab,setTab]=useState('packages'),[sel,setSel]=useState(trip.packages[1].sel),[done,setDone]=useState(false);
+  const s=summarize(trip,sel),cur=which(trip,sel),label=cur==='custom'?'Custom package':trip.packages.find(p=>p.id===cur).title;
+  const pick=(c,id)=>setSel(x=>c==='activities'?{...x,activities:x.activities.includes(id)?x.activities.filter(a=>a!==id):x.activities.length<3?[...x.activities,id]:x.activities}:{...x,[c]:id});
+  const T=[['packages','Packages'],['suppliers','Suppliers'],['compare','Compare'],['ai','AI explanation'],['booking','Booking']];
+  const ref=useMemo(()=>'TM-'+(hash(trip.params.to+s.total)%90000+10000),[s.total]);
+  const sw=t=>{setTab(t);window.scrollTo({top:0,behavior:'smooth'})};
+  return(<div className="shell" style={{padding:'26px 0 20px'}}>
+   <div className="row" style={{flexWrap:'wrap',alignItems:'flex-end'}}><div><span className="eyebrow">AI optimization dashboard</span><h2 style={{marginTop:10}}>{nice(trip.params.from)} → {nice(trip.params.to)}</h2><div className="mut sm">{trip.params.dep} to {trip.params.ret} · {trip.days} days · {trip.n} traveler{trip.n>1?'s':''} · budget {fmt(trip.params.budget)}</div></div><button className="btn ghost sm" onClick={()=>go('plan')}>Edit search</button></div>
+   <div className="grid g4" style={{marginTop:16}}>{[['Package total',fmt(s.total),label,'var(--fg)'],['Estimated savings',s.savings>=0?fmt(s.savings):'+'+fmt(-s.savings),'vs '+fmt(s.single)+' single-supplier baseline',s.savings>=0?'var(--green)':'var(--amber)'],['Optimization score',s.score+'/100',s.suppliers+' suppliers combined','var(--cyan)'],['Budget',s.over?fmt(s.total-trip.params.budget)+' over':fmt(trip.params.budget-s.total)+' left','of '+fmt(trip.params.budget),s.over?'var(--rose)':'var(--green)']].map(([a,b,c,col])=>(<div className="card" key={a} style={{padding:'14px 16px'}}><div className="xs mut">{a}</div><div style={{font:'400 34px var(--hd)',color:col}}>{b}</div><div className="xs mut">{c}</div></div>))}</div>
+   <div className="tabs" role="tablist">{T.map(([k,t])=>(<button key={k} role="tab" aria-selected={tab===k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{t}</button>))}</div>
+   <div key={tab} className="page">{tab==='packages'&&<Packages trip={trip} sel={sel} setSel={setSel} go={sw}/>}
+   {tab==='suppliers'&&<Suppliers trip={trip} sel={sel} pick={pick}/>}
+   {tab==='compare'&&<Compare trip={trip} sel={sel}/>}
+   {tab==='ai'&&<AI trip={trip} sel={sel}/>}
+   {tab==='booking'&&<Booking trip={trip} sel={sel} onConfirm={()=>setDone(true)}/>}</div>
+   <div className="sticky"><div><div className="xs mut">{label} · score {s.score}</div><b style={{font:'400 30px var(--hd)'}}>{fmt(s.total)}</b> <span className="sm" style={{color:s.savings>=0?'var(--green)':'var(--amber)'}}>{s.savings>=0?'saves '+fmt(s.savings):'+'+fmt(-s.savings)+' upgrade'}</span></div><button className="btn sm" onClick={()=>sw('booking')}>Review booking →</button></div>
+   {done&&<div className="modal" role="dialog" aria-modal="true"><div className="card rise"><div className="check">✓</div><h2 style={{fontSize:26}}>Trip confirmed (demo)</h2><p className="mut">Your {label.toLowerCase()} to {nice(trip.params.to)} for {fmt(s.total)} is saved as a demo itinerary. No real booking or payment was made.</p><div className="pill p" style={{margin:'4px 0 16px'}}>Reference {ref}</div><div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap'}}><button className="btn ghost sm" onClick={()=>setDone(false)}>Back to trip</button><button className="btn sm" onClick={()=>{setDone(false);go('plan')}}>Plan another trip</button></div></div></div>}
+  </div>);
+}
+function App(){
+  const parse=()=>{const h=location.hash.slice(1);return['home','plan','results'].includes(h)?h:'home'};
+  const [page,setPage]=useState(parse()),[trip,setTrip]=useState(null);
+  const [form,setForm]=useState({from:'Delhi',to:'Bali',dep:addDays(30),ret:addDays(37),travelers:2,budget:3000,prefs:['cancel','culture']});
+  useEffect(()=>{const f=()=>setPage(p=>p==='loading'?p:parse());window.addEventListener('hashchange',f);return()=>window.removeEventListener('hashchange',f)},[]);
+  const go=p=>{if(p==='results'&&!trip){search(form);return}setPage(p);try{location.hash=p==='loading'?'plan':p}catch(e){}window.scrollTo(0,0)};
+  const goSec=id=>{const jump=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'})};if(page!=='home'){setPage('home');try{location.hash='home'}catch(e){}setTimeout(jump,150)}else jump()};
+  const search=p=>{const e=formError(p);if(e){setForm(p);setPage('plan');return}setForm(p);setPage('loading');window.scrollTo(0,0);setTimeout(()=>{setTrip(buildTrip(p));setPage('results')},3000)};
+  const shown=page==='results'&&!trip?'plan':page;
+  return(<><datalist id="cities">{CITIES.map(c=><option key={c} value={c}/>)}</datalist><Nav page={shown==='loading'?'plan':shown} go={go} goSec={goSec}/>
+   <div key={shown} className="page">
+   {shown==='home'&&<Landing go={go} goSec={goSec} form={form} setForm={setForm} search={search} err={formError(form)}/>}
+   {shown==='plan'&&<Planner init={form} onSearch={search}/>}{shown==='loading'&&<Loading to={nice(form.to)}/>}
+   {shown==='results'&&<Results key={trip.params.from+trip.params.to+trip.params.dep+trip.params.travelers+trip.params.budget+trip.params.prefs.join()} trip={trip} go={go}/>}</div></>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+
+</body></html>
