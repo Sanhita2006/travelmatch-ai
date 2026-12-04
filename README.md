@@ -644,6 +644,6 @@ Building intelligent solutions to simplify complex real-world decisions.
 
 If you like this project, don't forget to ⭐ the repository!
 
-Made with ❤️ by Sanghita Bhattacharjee.
+Made with ❤️ by Sanhita Bhattacharjee.
 
 </div>
